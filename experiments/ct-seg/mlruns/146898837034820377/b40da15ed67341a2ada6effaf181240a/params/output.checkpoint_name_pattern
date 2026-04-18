@@ -1,0 +1,1 @@
+ct-seg_segresnet_{epoch:04d}_dice{val_dice:.4f}.pth

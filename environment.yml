@@ -1,0 +1,53 @@
+# Conda environment for nvidia-medical-ai
+#
+# Create:  conda env create -f environment.yml
+# Activate: conda activate monai
+# Update:  conda env update -f environment.yml --prune
+#
+# Tested on: Windows 11, CUDA 12.6, RTX 3060 (Ampere SM 8.6)
+# Python: 3.11
+
+name: monai
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    # ── Deep Learning (CUDA 12.6) ──────────────────────────
+    - --extra-index-url https://download.pytorch.org/whl/cu126
+    - torch==2.6.0+cu126
+    - torchvision==0.21.0+cu126
+
+    # ── Medical Imaging (NVIDIA MONAI) ────────────────────
+    - monai==1.5.2
+    - nibabel==5.4.2
+    - simpleitk==2.5.3
+    - pydicom==3.0.2
+    - itk==5.4.5
+
+    # ── ONNX Export & Runtime ─────────────────────────────
+    - onnx==1.17.0
+    - onnxruntime-gpu==1.20.1        # CUDA EP for GPU inference
+
+    # ── TensorRT 10（Ampere SM 8.6 完整支援 FP16/INT8）────
+    - tensorrt==10.7.0
+    - tensorrt-cu12==10.7.0
+    - tensorrt-cu12-bindings==10.7.0
+    - tensorrt-cu12-libs==10.7.0
+    - cuda-python==12.6.0
+
+    # ── Triton Client ─────────────────────────────────────
+    - tritonclient[grpc]==2.52.0
+
+    # ── Experiment Tracking ───────────────────────────────
+    - mlflow==3.10.1
+    - tensorboard==2.20.0
+
+    # ── Utilities ─────────────────────────────────────────
+    - pyyaml
+    - numpy
+    - matplotlib
+    - tqdm
+    - pandas
+    - seaborn

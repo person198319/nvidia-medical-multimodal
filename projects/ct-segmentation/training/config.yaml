@@ -1,0 +1,114 @@
+# CT 肝臟分割訓練設定
+# 硬體目標：NVIDIA GTX 1080 Ti（Pascal 架構，11 GB VRAM，無 Tensor Core）
+# 資料集：Medical Segmentation Decathlon - Task03_Liver
+
+# ── 資料路徑 ──────────────────────────────────────────────
+data:
+  dataset_root: "D:/claude/nvidia-medical-ai/data/raw/Task03_Liver"
+  splits_file:  "D:/claude/nvidia-medical-ai/data/splits/task03_split_v1.json"
+  processed_dir: "D:/claude/nvidia-medical-ai/data/processed/Task03_Liver"
+  # 標註說明：0=背景, 1=肝臟, 2=腫瘤
+  num_classes: 3
+
+# ── 模型架構 ──────────────────────────────────────────────
+model:
+  name: SegResNet
+  # SegResNet 初始 feature map 數（記憶體與精度的平衡點）
+  init_filters: 16
+  # 每層下採樣倍率
+  blocks_down: [1, 2, 2, 4]
+  blocks_up:   [1, 1, 1]
+  dropout_prob: 0.2
+  # 輸入通道（CT 為單通道灰階）
+  in_channels: 1
+  out_channels: 3   # 對應 num_classes
+
+# ── 訓練超參數 ────────────────────────────────────────────
+training:
+  max_epochs: 50
+  # GTX 1080 Ti 11GB：batch=2 × num_samples=4 = 8 patch/step → VRAM OOM
+  # batch=1 × num_samples=4 = 4 patch/step，實測可用
+  batch_size: 1
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-5
+  optimizer: Adam          # 可選 AdamW
+  lr_scheduler: cosine     # cosine annealing
+  warmup_epochs: 3
+
+  # 驗證頻率（每 N epoch 跑一次 validation）
+  val_interval: 10
+  # 儲存最佳 checkpoint 的數量
+  save_top_k: 3
+
+  # 混合精度：Pascal 架構 FP16 加速有限，預設關閉
+  # 若要啟用請設 true，並觀察數值穩定性
+  amp: false
+
+  # 隨機種子（確保可重現性）
+  seed: 42
+
+# ── 資料前處理 / 增強 ─────────────────────────────────────
+transforms:
+  # CT 肝臟的 Hounsfield Unit 視窗（[-17, 201] 涵蓋肝實質）
+  intensity_min: -17
+  intensity_max: 201
+
+  # Spacingd 重取樣目標（mm isotropic）
+  # 2.0mm：部分 CT 在 1.5mm 下 affine_grid 需 ~1GB RAM，導致 OOM/segfault
+  # 肝臟分割 2mm 解析度足夠（器官直徑 15-20cm）
+  pixdim: [2.0, 2.0, 2.0]
+
+  # 訓練時的 patch 大小（3D）
+  # GTX 1080 Ti 11GB 建議上限：[128,128,128] 需搭配 batch=1
+  roi_size: [96, 96, 96]
+
+  # RandCropByPosNegLabel 正/負樣本比例
+  pos_sample_ratio: 2
+  neg_sample_ratio: 1
+  num_samples: 4          # 每個影像切出幾個 patch
+
+  # 資料增強（訓練時啟用）
+  augmentation:
+    rand_flip_prob: 0.5
+    rand_rotate90_prob: 0.5
+    rand_scale_intensity_prob: 0.1
+    rand_shift_intensity_prob: 0.1
+    rand_gaussian_noise_prob: 0.1
+    rand_gaussian_smooth_prob: 0.1
+
+# ── DataLoader ────────────────────────────────────────────
+dataloader:
+  # Windows 下 num_workers > 0 可能需要 if __name__ == "__main__" 保護
+  num_workers: 4
+  pin_memory: false    # RAM 已吃緊，關閉 pinned memory 避免額外配置
+
+  # cache_rate=0.0：不快取，每 epoch 從磁碟重新載入
+  # 待確認訓練流程正常後，可視 RAM 使用量逐步調高
+  cache_rate: 0.0
+
+# ── 損失函數 ──────────────────────────────────────────────
+loss:
+  name: DiceCELoss
+  # softmax=true 用於多類別分割
+  softmax: true
+  # 各類別權重（腫瘤較少，可提高權重）
+  # 設 null 則等權重
+  class_weights: [0.2, 1.0, 3.0]   # background / liver / tumor
+  lambda_dice: 1.0
+  lambda_ce: 2.0
+
+# ── 評估指標 ──────────────────────────────────────────────
+metrics:
+  name: DiceMetric
+  # 各類別個別計算（index 1=肝臟, 2=腫瘤）
+  include_background: false
+  reduction: mean_batch
+
+# ── 輸出路徑 ──────────────────────────────────────────────
+output:
+  checkpoint_dir: "D:/claude/nvidia-medical-ai/models/checkpoints/ct-seg"
+  # 命名格式：{專案}_{架構}_{日期}_{指標}.pth
+  checkpoint_name_pattern: "ct-seg_segresnet_{epoch:04d}_dice{val_dice:.4f}.pth"
+  log_dir: "D:/claude/nvidia-medical-ai/experiments/ct-seg"
+  mlflow_tracking_uri: "http://localhost:5000"
+  mlflow_experiment: "ct-liver-segmentation"

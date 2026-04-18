@@ -1,0 +1,98 @@
+# CT 肝臟分割訓練設定 — Run 2（Tumor Dice 改善）
+# 硬體目標：NVIDIA GTX 1080 Ti（Pascal 架構，11 GB VRAM，無 Tensor Core）
+# 資料集：Medical Segmentation Decathlon - Task03_Liver
+#
+# Run 2 修改動機：
+#   Run 1 (best Dice=0.6771) tumor Dice ≈ 0.07，原因是腫瘤類別極度不均衡
+#   （腫瘤體積僅佔全 CT 的 0.1–2%）。
+#   本次針對 tumor 類別增強三個面向：
+#     1. class_weights[2] 3.0 → 5.0：加重每個 tumor voxel 的 loss 貢獻
+#     2. lambda_ce 2.0 → 3.0：CE loss 對稀疏目標比 Dice loss 更有效
+#     3. pos_sample_ratio 2 → 3：提高 patch 採樣時 tumor 存在的比例
+
+# ── 資料路徑 ──────────────────────────────────────────────
+data:
+  dataset_root: "D:/claude/nvidia-medical-ai/data/raw/Task03_Liver"
+  splits_file:  "D:/claude/nvidia-medical-ai/data/splits/task03_split_v1.json"
+  processed_dir: "D:/claude/nvidia-medical-ai/data/processed/Task03_Liver"
+  num_classes: 3
+
+# ── 模型架構（與 Run 1 相同） ────────────────────────────
+model:
+  name: SegResNet
+  init_filters: 16
+  blocks_down: [1, 2, 2, 4]
+  blocks_up:   [1, 1, 1]
+  dropout_prob: 0.2
+  in_channels: 1
+  out_channels: 3
+
+# ── 訓練超參數（與 Run 1 相同） ──────────────────────────
+training:
+  max_epochs: 50
+  batch_size: 1
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-5
+  optimizer: Adam
+  lr_scheduler: cosine
+  warmup_epochs: 3
+  val_interval: 10
+  save_top_k: 3
+  amp: false
+  seed: 42
+
+# ── 資料前處理（與 Run 1 相同） ──────────────────────────
+transforms:
+  intensity_min: -17
+  intensity_max: 201
+  pixdim: [2.0, 2.0, 2.0]
+  roi_size: [96, 96, 96]
+
+  # [修改 3/3] pos_sample_ratio: 2 → 3
+  # 提高每個 patch 包含 tumor voxel 的機率
+  pos_sample_ratio: 3   # Run 1: 2
+  neg_sample_ratio: 1
+  num_samples: 4
+
+  augmentation:
+    rand_flip_prob: 0.5
+    rand_rotate90_prob: 0.5
+    rand_scale_intensity_prob: 0.1
+    rand_shift_intensity_prob: 0.1
+    rand_gaussian_noise_prob: 0.1
+    rand_gaussian_smooth_prob: 0.1
+
+# ── DataLoader ────────────────────────────────────────────
+dataloader:
+  num_workers: 0        # Windows 必須為 0（Run 1 教訓：num_workers=2 → Worker crash）
+  pin_memory: false
+  cache_rate: 0.0
+
+# ── 損失函數（Run 2 核心修改）────────────────────────────
+loss:
+  name: DiceCELoss
+  softmax: true
+
+  # [修改 1/3] class_weights[2]: 3.0 → 5.0
+  # 加重每個 tumor voxel 的 loss 貢獻；背景維持低權重
+  class_weights: [0.2, 1.0, 5.0]   # Run 1: [0.2, 1.0, 3.0]
+
+  lambda_dice: 1.0
+
+  # [修改 2/3] lambda_ce: 2.0 → 3.0
+  # CE loss 對稀疏目標（tumor）比 Dice loss 更有效，提高其比重
+  lambda_ce: 3.0   # Run 1: 2.0
+
+# ── 評估指標（與 Run 1 相同） ────────────────────────────
+metrics:
+  name: DiceMetric
+  include_background: false
+  reduction: mean_batch
+
+# ── 輸出路徑（Run 2 獨立目錄，不覆蓋 Run 1）────────────
+output:
+  checkpoint_dir: "D:/claude/nvidia-medical-ai/models/checkpoints/ct-seg-run2"
+  checkpoint_name_pattern: "ct-seg_segresnet_{epoch:04d}_dice{val_dice:.4f}.pth"
+  log_dir: "D:/claude/nvidia-medical-ai/experiments/ct-seg"
+  mlflow_tracking_uri: "http://localhost:5000"
+  mlflow_experiment: "ct-liver-segmentation"

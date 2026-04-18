@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/claude/nvidia-medical-ai/experiments/ct-seg/mlruns/146898837034820377/b40da15ed67341a2ada6effaf181240a/artifacts
+end_time: 1775078571616
+entry_point_name: ''
+experiment_id: '146898837034820377'
+lifecycle_stage: active
+run_id: b40da15ed67341a2ada6effaf181240a
+run_name: bouncy-penguin-432
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1775041467619
+status: 3
+tags: []
+user_id: wschen

@@ -1,0 +1,27 @@
+# Python dependencies for Docker training environment
+# Base image nvcr.io/nvidia/pytorch:24.08-py3 already includes:
+#   PyTorch 2.5.x + CUDA, numpy, etc.
+# Only add packages not in the base image.
+
+# Medical Imaging (NVIDIA MONAI)
+monai==1.5.2
+nibabel==5.4.2
+simpleitk==2.5.3
+pydicom==3.0.2
+itk==5.4.5
+
+# ONNX Export & Runtime
+onnx==1.21.0
+onnxruntime==1.24.4
+
+# Experiment Tracking
+mlflow==3.10.1
+tensorboard==2.20.0
+
+# Triton Client
+tritonclient[grpc]==2.67.0
+
+# Utilities
+pyyaml
+matplotlib
+tqdm

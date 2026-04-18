@@ -1,0 +1,7 @@
+artifact_location: file:///D:/claude/nvidia-medical-ai/experiments/ct-seg/mlruns/146898837034820377
+creation_time: 1775041461399
+experiment_id: '146898837034820377'
+last_update_time: 1775041461399
+lifecycle_stage: active
+name: ct-liver-segmentation
+workspace: default

@@ -1,0 +1,67 @@
+# ── 醫療影像資料（絕對不上傳）────────────────────────────────────────────────
+data/raw/
+data/processed/
+
+# ── 模型權重與引擎（檔案過大，使用 Git LFS 或另行管理）─────────────────────
+models/checkpoints/
+models/exported/*.pth
+models/exported/*.onnx
+models/exported/*.trt
+models/exported/*.pt
+models/exported/*.cache
+models/triton/*/1/model.plan
+models/triton/*/1/model.onnx
+models/triton/*/1/model.pt
+
+# ── NVFlare 憑證（TLS 私鑰，絕對不上傳）─────────────────────────────────────
+# （位於 E:\claude\fl-kind\provision_workspace，不在本 repo 範圍內）
+
+# ── Python 編譯暫存 ──────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── 作業系統 ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+# （docker-compose.yml 上傳；container 內部暫存不上傳）
+
+# ── MLflow artifacts（大型 artifact 不上傳，metrics 上傳）────────────────────
+experiments/ct-seg/mlruns/*/artifacts/
+
+# ── 臨時檔案 ─────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+results/transfer/
+$PROJECT/
+
+# ── FL 中間模型（大型二進位，非程式碼）────────────────────────────────────────
+projects/fl-kind/*.pt
+projects/fl-kind/results/transfer/
+
+# ── NVFlare 憑證（TLS 私鑰簽章）────────────────────────────────────────────────
+**/__nvfl_sig.json
+**/__nvfl_submitter.crt
+
+# ── Claude Code 設定（本地開發用，不上傳）──────────────────────────────────────
+.claude/
+
+# ── Conda / pip ──────────────────────────────────────────────────────────────
+*.egg-info/
+dist/
+build/
+.eggs/

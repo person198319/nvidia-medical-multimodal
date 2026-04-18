@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/claude/nvidia-medical-ai/experiments/ct-seg/mlruns/146898837034820377/4519d9c4de054715a60d0e9cf1689503/artifacts
+end_time: 1775538384821
+entry_point_name: ''
+experiment_id: '146898837034820377'
+lifecycle_stage: active
+run_id: 4519d9c4de054715a60d0e9cf1689503
+run_name: traveling-calf-604
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1775489377011
+status: 3
+tags: []
+user_id: wschen

@@ -1,0 +1,41 @@
+# Training environment for nvidia-medical-ai
+#
+# Build:
+#   docker build -f Dockerfile.train -t nvidia-medical-ai:train .
+#
+# Run (interactive):
+#   docker run --gpus all --rm -it \
+#     -v %CD%:/workspace \
+#     nvidia-medical-ai:train bash
+#
+# Run (training):
+#   docker run --gpus all --rm \
+#     -v %CD%:/workspace \
+#     nvidia-medical-ai:train \
+#     python projects/ct-segmentation/training/train.py \
+#       --config projects/ct-segmentation/training/config_run2.yaml
+#
+# Hardware note:
+#   GTX 1080 Ti (Pascal SM 6.1): TensorRT 9+/10+ NOT supported.
+#   torch.compile (inductor) NOT supported — requires Volta SM 7.0+.
+#   AMP is disabled in config (amp: false) for Pascal stability.
+
+FROM nvcr.io/nvidia/pytorch:24.08-py3
+
+WORKDIR /workspace
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python dependencies
+COPY environment_docker.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Default command
+CMD ["python", "projects/ct-segmentation/training/train.py", \
+     "--config", "projects/ct-segmentation/training/config_run2.yaml"]

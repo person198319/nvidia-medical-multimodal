@@ -1,0 +1,47 @@
+[
+  {
+    "name": "PyTorch .pt (Triton)",
+    "latency_ms": 246.99572000439125,
+    "qps": 4.048653150678973,
+    "liver_dice": 0.09069278836250305,
+    "tumor_dice": 0.0,
+    "mean_dice": 0.045346394181251526,
+    "table1_latency_ms": 79.9
+  },
+  {
+    "name": "ONNX ORT (Triton)",
+    "latency_ms": 219.76281333481893,
+    "qps": 4.550360385478198,
+    "liver_dice": 0.04848150908946991,
+    "tumor_dice": 0.0,
+    "mean_dice": 0.024240754544734955,
+    "table1_latency_ms": 82.0
+  },
+  {
+    "name": "TRT FP32 (Triton)",
+    "latency_ms": 234.22302333347034,
+    "qps": 4.2694351126032135,
+    "liver_dice": 0.09070386737585068,
+    "tumor_dice": 0.0,
+    "mean_dice": 0.04535193368792534,
+    "table1_latency_ms": 66.3
+  },
+  {
+    "name": "TRT FP16 (Triton)",
+    "latency_ms": 190.66006000114916,
+    "qps": 5.24493698362401,
+    "liver_dice": 0.09076664596796036,
+    "tumor_dice": 0.0,
+    "mean_dice": 0.04538332298398018,
+    "table1_latency_ms": 24.0
+  },
+  {
+    "name": "TRT INT8 (Triton)",
+    "latency_ms": 186.87836332828738,
+    "qps": 5.351074261300704,
+    "liver_dice": 0.5053611397743225,
+    "tumor_dice": 0.0,
+    "mean_dice": 0.25268056988716125,
+    "table1_latency_ms": 21.9
+  }
+]

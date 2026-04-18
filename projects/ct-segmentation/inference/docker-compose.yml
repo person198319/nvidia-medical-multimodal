@@ -1,0 +1,82 @@
+# Triton Inference Server — CT Segmentation (SegResNet)
+#
+# 硬體：RTX 3060 12GB (SM 8.6, Ampere) + TensorRT 10.7.0
+# Image版本對應：TRT 10.7 → tritonserver:25.01-py3
+#
+# ── 版本相容性說明 ────────────────────────────────────────────────────────────
+# TRT engine 必須在與 Triton 容器內相同（或相容）的 TRT 版本下建置。
+# 建置環境：TRT 10.7.0（conda monai 環境，RTX 3060 SM 8.6）
+# Triton image：nvcr.io/nvidia/tritonserver:25.01-py3（內含 TRT 10.7）
+#
+# ⚠️  TRT engine 不跨主版本相容（10.x engine 不能在 TRT 9.x 容器載入）。
+#     若更新 TensorRT 版本，需重新執行 export_trt.py 重建所有 .trt engine。
+#
+# ── 支援的 Backend ────────────────────────────────────────────────────────────
+#   ct-seg-pytorch     → PyTorch（TorchScript，需先執行 export_torchscript.py）
+#   ct-seg-segresnet   → ONNX Runtime + CUDA EP
+#   ct-seg-trt-fp32    → TensorRT FP32   ~66 ms/patch
+#   ct-seg-trt-fp16    → TensorRT FP16   ~24 ms/patch（Tensor Core）
+#   ct-seg-trt-int8    → TensorRT INT8   ~22 ms/patch（最高吞吐）
+#
+# ── 啟動 ──────────────────────────────────────────────────────────────────────
+#   docker compose up -d
+#   curl http://localhost:8000/v2/health/ready
+#
+# ── 停止 ──────────────────────────────────────────────────────────────────────
+#   docker compose down
+
+services:
+  triton:
+    image: nvcr.io/nvidia/tritonserver:25.01-py3
+    container_name: triton-ct-seg
+    ports:
+      - "8000:8000"   # HTTP REST API
+      - "8001:8001"   # gRPC（triton_benchmark.py 使用此 port）
+      - "8002:8002"   # Prometheus metrics
+    volumes:
+      # model repository：包含 ONNX + TRT FP32/FP16/INT8 + PyTorch 五個 backend
+      - type: bind
+        source: E:/claude/nvidia-medical-ai/models/triton
+        target: /models
+    command: >
+      tritonserver
+      --model-repository=/models
+      --log-verbose=0
+      --strict-model-config=false
+      --exit-on-error=false
+    # GPU 直通（需要 nvidia-container-toolkit）
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/v2/health/ready" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s    # TRT engine 載入需要較長初始化時間（~60s）
+
+  # ── 可選：Prometheus + Grafana 監控 ─────────────────────────────────────────
+  # 取消以下區塊的 # 號即可啟動監控 dashboard
+  #
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: triton-prometheus
+  #   ports:
+  #     - "9090:9090"
+  #   volumes:
+  #     - ./prometheus.yml:/etc/prometheus/prometheus.yml
+  #   depends_on:
+  #     - triton
+  #
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   container_name: triton-grafana
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - prometheus
