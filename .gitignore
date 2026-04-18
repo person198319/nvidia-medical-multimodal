@@ -59,6 +59,7 @@ projects/fl-kind/results/transfer/
 
 # ── Claude Code 設定（本地開發用，不上傳）──────────────────────────────────────
 .claude/
+CLAUDE.md
 
 # ── Conda / pip ──────────────────────────────────────────────────────────────
 *.egg-info/
