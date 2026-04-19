@@ -29,11 +29,14 @@ def load_config(path: Path = CONFIG_FILE) -> dict:
 
 
 def setup_mlflow(cfg: dict):
+    import os
     import mlflow
+    # 限制重試次數，避免 5 分鐘等待
+    os.environ.setdefault("MLFLOW_HTTP_REQUEST_MAX_RETRIES", "1")
+    os.environ.setdefault("MLFLOW_HTTP_REQUEST_TIMEOUT", "5")
     try:
         mlflow.set_tracking_uri(cfg["mlflow"]["tracking_uri"])
         mlflow.set_experiment(cfg["mlflow"]["experiment"])
-        # Test connection
         mlflow.search_experiments()
         logger.info(f"MLflow: {cfg['mlflow']['tracking_uri']}")
     except Exception:

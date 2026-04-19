@@ -114,10 +114,11 @@ class ChestXrayDataset(Dataset):
 
     @property
     def pos_weight(self) -> torch.Tensor:
-        """BCEWithLogitsLoss 的 pos_weight，補償類別不平衡。"""
+        """BCEWithLogitsLoss 的 pos_weight，補償類別不平衡。上限 50 防止梯度爆炸。"""
         pos = self.labels.sum(axis=0)
         neg = len(self.labels) - pos
         weight = neg / np.clip(pos, 1, None)
+        weight = np.clip(weight, 1.0, 50.0)
         return torch.tensor(weight, dtype=torch.float32)
 
 
