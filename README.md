@@ -189,7 +189,7 @@ Triton   : 25.01-py3
 
 ## Author
 
-AI Team Lead · Taipei City United Hospital · Statistics PhD (NYCU)
+AI Team Lead · Taipei City Hospital · Statistics PhD (NYCU)
 10 SCI publications · 3 patents · Targeting NVIDIA Solutions Architect (Healthcare)
 
 *Developed with [Claude Code](https://claude.ai/code) (claude-sonnet-4-6) —
