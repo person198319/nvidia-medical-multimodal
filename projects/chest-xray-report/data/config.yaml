@@ -1,0 +1,32 @@
+dataset:
+  raw_dir: "E:/claude/nvidia-medical-ai/data/openi/raw"
+  processed_dir: "E:/claude/nvidia-medical-ai/data/openi/processed"
+  images_dir: "E:/claude/nvidia-medical-ai/data/openi/images"
+
+  # Indiana University OpenI XML
+  xml_file: "ecgen-radiology.xml"
+
+  split:
+    train: 0.75
+    val:   0.10
+    test:  0.15
+    seed:  42
+
+  # 最小 token 長度（太短的 report 不納入 LLM 訓練）
+  min_report_tokens: 20
+
+labels:
+  - Atelectasis
+  - Cardiomegaly
+  - Effusion
+  - Infiltration
+  - Mass
+  - Nodule
+  - Pneumonia
+  - Pneumothorax
+  - Consolidation
+  - Edema
+  - Emphysema
+  - Fibrosis
+  - Pleural Thickening
+  - Hernia
