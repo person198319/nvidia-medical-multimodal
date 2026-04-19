@@ -10,11 +10,15 @@
 
 import argparse
 import logging
+import os
 import time
 from pathlib import Path
 
+# torch 必須在 numpy 之前 import，避免 MKL DLL 與 fbgemm.dll 衝突
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+import torch  # noqa: E402
+
 import numpy as np
-import torch
 import yaml
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -187,28 +191,22 @@ def build_trt_engine(
 
 
 def verify_engine(engine_path: Path, image_size: int = 224) -> None:
-    """載入 engine，跑一次 inference 確認輸出正確。"""
+    """載入 engine，跑一次 inference 確認輸出正確（使用 PyTorch tensor，不需 pycuda）。"""
     import tensorrt as trt
-    import pycuda.driver as cuda
-    import pycuda.autoinit  # noqa
 
     TRT_LOGGER = trt.Logger(trt.Logger.WARNING)
     runtime = trt.Runtime(TRT_LOGGER)
     engine  = runtime.deserialize_cuda_engine(engine_path.read_bytes())
     context = engine.create_execution_context()
-
-    dummy = np.random.randn(1, 3, image_size, image_size).astype(np.float32)
-    out   = np.zeros((1, 14), dtype=np.float32)
-
-    d_in  = cuda.mem_alloc(dummy.nbytes)
-    d_out = cuda.mem_alloc(out.nbytes)
-    cuda.memcpy_htod(d_in, dummy)
-
     context.set_input_shape("input", (1, 3, image_size, image_size))
-    context.execute_v2([int(d_in), int(d_out)])
-    cuda.memcpy_dtoh(out, d_out)
 
-    logger.info(f"Verify OK — output shape: {out.shape}, sample logits: {out[0,:3].round(3)}")
+    d_in  = torch.randn(1, 3, image_size, image_size, dtype=torch.float32, device="cuda")
+    d_out = torch.zeros(1, 14, dtype=torch.float32, device="cuda")
+
+    context.execute_v2([d_in.data_ptr(), d_out.data_ptr()])
+    torch.cuda.synchronize()
+
+    logger.info(f"Verify OK — output shape: {tuple(d_out.shape)}, sample logits: {d_out[0,:3].cpu().numpy().round(3)}")
 
 
 def main() -> None:

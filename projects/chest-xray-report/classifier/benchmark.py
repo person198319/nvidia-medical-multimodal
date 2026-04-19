@@ -3,19 +3,24 @@
 #        python benchmark.py --precision fp16 --batch_size 8 --n_runs 200
 
 import argparse
+import os
 import time
 from pathlib import Path
 
+# torch 必須在 numpy 之前 import，避免 MKL DLL 與 fbgemm.dll 衝突
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+import torch  # noqa: E402 (intentional early import)
+
 import numpy as np
 
-ENGINE_DIR = Path("E:/claude/nvidia-medical-ai/models/exported/chest-xray-classifier")
-IMAGE_SIZE = 224
+ENGINE_DIR  = Path("E:/claude/nvidia-medical-ai/models/exported/chest-xray-classifier")
+IMAGE_SIZE  = 224
 NUM_CLASSES = 14
 
 
 def run_benchmark(engine_path: Path, batch_size: int, n_runs: int, n_warmup: int) -> dict:
     """
-    TRT engine latency benchmark。
+    TRT engine latency benchmark（使用 PyTorch CUDA tensor）。
 
     Returns
     -------
@@ -23,36 +28,30 @@ def run_benchmark(engine_path: Path, batch_size: int, n_runs: int, n_warmup: int
         {"mean_ms", "p50_ms", "p95_ms", "p99_ms", "throughput_fps"}
     """
     import tensorrt as trt
-    import pycuda.driver as cuda
-    import pycuda.autoinit  # noqa
 
     TRT_LOGGER = trt.Logger(trt.Logger.WARNING)
-    runtime = trt.Runtime(TRT_LOGGER)
-    engine  = runtime.deserialize_cuda_engine(engine_path.read_bytes())
-    context = engine.create_execution_context()
+    runtime    = trt.Runtime(TRT_LOGGER)
+    engine     = runtime.deserialize_cuda_engine(engine_path.read_bytes())
+    context    = engine.create_execution_context()
     context.set_input_shape("input", (batch_size, 3, IMAGE_SIZE, IMAGE_SIZE))
 
-    dummy = np.random.randn(batch_size, 3, IMAGE_SIZE, IMAGE_SIZE).astype(np.float32)
-    out   = np.zeros((batch_size, NUM_CLASSES), dtype=np.float32)
-
-    d_in  = cuda.mem_alloc(dummy.nbytes)
-    d_out = cuda.mem_alloc(out.nbytes)
-    stream = cuda.Stream()
-
-    cuda.memcpy_htod_async(d_in, dummy, stream)
-    stream.synchronize()
+    d_in  = torch.randn(batch_size, 3, IMAGE_SIZE, IMAGE_SIZE,
+                        dtype=torch.float32, device="cuda")
+    d_out = torch.zeros(batch_size, NUM_CLASSES,
+                        dtype=torch.float32, device="cuda")
+    bindings = [d_in.data_ptr(), d_out.data_ptr()]
 
     # Warm-up
     for _ in range(n_warmup):
-        context.execute_async_v2([int(d_in), int(d_out)], stream.handle)
-    stream.synchronize()
+        context.execute_v2(bindings)
+    torch.cuda.synchronize()
 
     # Benchmark
     latencies = []
     for _ in range(n_runs):
         t0 = time.perf_counter()
-        context.execute_async_v2([int(d_in), int(d_out)], stream.handle)
-        stream.synchronize()
+        context.execute_v2(bindings)
+        torch.cuda.synchronize()
         latencies.append((time.perf_counter() - t0) * 1000)
 
     latencies = np.array(latencies)
