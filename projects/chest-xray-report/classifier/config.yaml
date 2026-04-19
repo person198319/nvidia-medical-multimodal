@@ -1,0 +1,47 @@
+data:
+  labels_csv:  "E:/claude/nvidia-medical-ai/data/openi/processed/labels.csv"
+  splits_json: "E:/claude/nvidia-medical-ai/data/openi/processed/splits.json"
+  image_size:  224
+  num_workers: 4
+
+model:
+  name:        "densenet121"
+  pretrained:  true
+  num_classes: 14
+
+training:
+  epochs:          15
+  batch_size:      32
+  lr:              1.0e-4
+  weight_decay:    1.0e-4
+  grad_clip:       1.0
+  amp:             true
+  label_smoothing: 0.05
+
+  scheduler:
+    name:        "cosine"
+    warmup_ratio: 0.05
+
+checkpoint:
+  dir:     "E:/claude/nvidia-medical-ai/models/checkpoints/chest-xray-classifier"
+  save_every_epoch: false   # only save best
+
+mlflow:
+  experiment: "chest-xray-classifier"
+  tracking_uri: "http://localhost:5000"
+
+labels:
+  - Atelectasis
+  - Cardiomegaly
+  - Effusion
+  - Infiltration
+  - Mass
+  - Nodule
+  - Pneumonia
+  - Pneumothorax
+  - Consolidation
+  - Edema
+  - Emphysema
+  - Fibrosis
+  - Pleural Thickening
+  - Hernia
