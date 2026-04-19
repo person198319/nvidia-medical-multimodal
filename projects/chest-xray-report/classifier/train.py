@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 import yaml
 from sklearn.metrics import roc_auc_score
-from torch.cuda.amp import GradScaler, autocast
+from torch.amp import GradScaler, autocast
 from transformers import get_scheduler
 
 from dataset import LABELS_14, build_dataloaders
@@ -73,7 +73,7 @@ def evaluate(model, loader, criterion, device) -> tuple[float, dict]:
 
     for imgs, lbls in loader:
         imgs, lbls = imgs.to(device), lbls.to(device)
-        with autocast():
+        with autocast("cuda"):
             logits = model(imgs)
             loss = criterion(logits, lbls)
         total_loss += loss.item() * len(imgs)
@@ -94,7 +94,7 @@ def train_one_epoch(model, loader, optimizer, criterion, scaler, scheduler, devi
         imgs, lbls = imgs.to(device), lbls.to(device)
         optimizer.zero_grad()
 
-        with autocast():
+        with autocast("cuda"):
             logits = model(imgs)
             loss = criterion(logits, lbls)
 
@@ -147,7 +147,7 @@ def main() -> None:
         lr=cfg["training"]["lr"],
         weight_decay=cfg["training"]["weight_decay"],
     )
-    scaler = GradScaler()
+    scaler = GradScaler("cuda")
 
     n_epochs = cfg["training"]["epochs"]
     n_steps  = n_epochs * len(loaders["train"])
