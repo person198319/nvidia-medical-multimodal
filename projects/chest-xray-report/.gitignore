@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data (large files)
+data/images/
+data/raw/
+data/cache/
+*.dcm
+*.nii
+*.nii.gz
+
+# Model checkpoints (large)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+
+# HuggingFace cache
+hf_cache/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
