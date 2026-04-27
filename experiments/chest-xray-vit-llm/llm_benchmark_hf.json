@@ -1,0 +1,1 @@
+{"backend": "HF_baseline", "n_samples": 20, "avg_lat_ms": 5123.0, "p50_lat_ms": 4625.0, "p95_lat_ms": 11431.0, "avg_out_tok": 42.0, "tok_per_sec": 8.3}

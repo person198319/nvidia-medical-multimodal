@@ -1,0 +1,14 @@
+artifact_uri: file:///E:/claude/nvidia-medical-ai/experiments/nemo-report/mlruns/521718044194301166/a9ef000881ca4fa887c4f9599b49e99d/artifacts
+end_time: 1776547239497
+entry_point_name: ''
+experiment_id: '521718044194301166'
+lifecycle_stage: active
+run_id: a9ef000881ca4fa887c4f9599b49e99d
+run_name: indecisive-trout-66
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1776546125311
+status: 3
+tags: []
+user_id: wschen

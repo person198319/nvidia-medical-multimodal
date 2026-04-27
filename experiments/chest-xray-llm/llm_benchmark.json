@@ -1,0 +1,11 @@
+[
+  {
+    "backend": "vLLM",
+    "n_samples": 20,
+    "avg_lat_ms": 25558.0,
+    "p50_lat_ms": 23627.8,
+    "p95_lat_ms": 52352.7,
+    "avg_out_tok": 92.5,
+    "tok_per_sec": 3.6
+  }
+]

@@ -1,7 +1,7 @@
 dataset:
-  raw_dir: "E:/claude/nvidia-medical-ai/data/openi/raw"
-  processed_dir: "E:/claude/nvidia-medical-ai/data/openi/processed"
-  images_dir: "E:/claude/nvidia-medical-ai/data/openi/images"
+  raw_dir: "E:/claude/nvidia-medical-stack/data/openi/raw"
+  processed_dir: "E:/claude/nvidia-medical-stack/data/openi/processed"
+  images_dir: "E:/claude/nvidia-medical-stack/data/openi/images"
 
   # Indiana University OpenI XML
   xml_file: "ecgen-radiology.xml"

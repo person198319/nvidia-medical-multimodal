@@ -1,0 +1,34 @@
+{
+  "batch_size": 8,
+  "n_runs": 200,
+  "results": {
+    "PyTorch": {
+      "mean_ms": 32.41,
+      "p50_ms": 30.569,
+      "p95_ms": 44.443,
+      "p99_ms": 49.032,
+      "throughput_fps": 246.8
+    },
+    "ONNX": {
+      "mean_ms": 23.395,
+      "p50_ms": 23.07,
+      "p95_ms": 26.655,
+      "p99_ms": 29.406,
+      "throughput_fps": 342.0
+    },
+    "TRT FP16": {
+      "mean_ms": 11.781,
+      "p50_ms": 11.203,
+      "p95_ms": 15.513,
+      "p99_ms": 18.294,
+      "throughput_fps": 679.1
+    },
+    "TRT INT8": {
+      "mean_ms": 12.333,
+      "p50_ms": 11.79,
+      "p95_ms": 16.446,
+      "p99_ms": 19.001,
+      "throughput_fps": 648.7
+    }
+  }
+}

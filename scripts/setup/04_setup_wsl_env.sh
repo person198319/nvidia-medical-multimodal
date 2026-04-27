@@ -3,14 +3,14 @@
 # 在 WSL Ubuntu-22.04 內安裝 nvflare + monai + PyTorch（GPU 版）
 #
 # 執行方式（從 Windows PowerShell）：
-#   wsl -d Ubuntu-22.04 -e bash /mnt/e/claude/nvidia-medical-ai/scripts/setup/04_setup_wsl_env.sh
+#   wsl -d Ubuntu-22.04 -e bash /mnt/e/claude/nvidia-medical-stack/scripts/setup/04_setup_wsl_env.sh
 #
 # 或進入 WSL 後：
-#   bash /mnt/e/claude/nvidia-medical-ai/scripts/setup/04_setup_wsl_env.sh
+#   bash /mnt/e/claude/nvidia-medical-stack/scripts/setup/04_setup_wsl_env.sh
 
 set -e
 
-PROJECT_ROOT="/mnt/e/claude/nvidia-medical-ai"
+PROJECT_ROOT="/mnt/e/claude/nvidia-medical-stack"
 PYTHON_BIN="python3"
 
 echo "============================================================"

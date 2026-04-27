@@ -1,0 +1,37 @@
+[
+  {
+    "combo": "A  PyTorch  + HF",
+    "vit_ms": 26.46,
+    "llm_ms": 5123.0,
+    "total_ms": 5149.5,
+    "speedup": 1.0
+  },
+  {
+    "combo": "B  TRT FP16 + HF",
+    "vit_ms": 13.77,
+    "llm_ms": 5123.0,
+    "total_ms": 5136.8,
+    "speedup": 1.0
+  },
+  {
+    "combo": "C  TRT INT8 + HF",
+    "vit_ms": 13.08,
+    "llm_ms": 5123.0,
+    "total_ms": 5136.1,
+    "speedup": 1.0
+  },
+  {
+    "combo": "D  TRT FP16 + TRT-LLM",
+    "vit_ms": 13.77,
+    "llm_ms": 1349.3,
+    "total_ms": 1363.1,
+    "speedup": 3.78
+  },
+  {
+    "combo": "E  TRT INT8 + TRT-LLM",
+    "vit_ms": 13.08,
+    "llm_ms": 1349.3,
+    "total_ms": 1362.4,
+    "speedup": 3.78
+  }
+]

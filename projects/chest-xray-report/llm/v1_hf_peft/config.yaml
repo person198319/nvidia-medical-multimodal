@@ -1,0 +1,35 @@
+model:
+  name: "microsoft/Phi-3.5-mini-instruct"
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules: ["o_proj", "qkv_proj", "gate_up_proj", "down_proj"]
+  lora_dropout: 0.05
+  bias: "none"
+
+data:
+  reports_jsonl: "E:/claude/nvidia-medical-stack/data/openi/processed/reports.jsonl"
+  splits_json:   "E:/claude/nvidia-medical-stack/data/openi/processed/splits.json"
+  max_length: 768
+
+training:
+  epochs: 3
+  batch_size: 2
+  grad_accum: 4
+  lr: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+  bf16: true
+  gradient_checkpointing: true
+  scheduler: "cosine"
+
+checkpoint:
+  dir: "E:/claude/nvidia-medical-stack/models/checkpoints/chest-xray-llm"
+
+mlflow:
+  experiment: "chest-xray-llm"
+  tracking_uri: "http://localhost:5000"

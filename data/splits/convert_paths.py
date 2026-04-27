@@ -1,6 +1,6 @@
 import json, re
 
-with open('/mnt/e/claude/nvidia-medical-ai/data/splits/fl_splits.json') as f:
+with open('/mnt/e/claude/nvidia-medical-stack/data/splits/fl_splits.json') as f:
     data = json.load(f)
 
 def win2linux(p):
@@ -16,7 +16,7 @@ for site in data:
             item['image'] = win2linux(item['image'])
             item['label'] = win2linux(item['label'])
 
-with open('/mnt/e/claude/nvidia-medical-ai/data/splits/fl_splits_linux.json', 'w') as f:
+with open('/mnt/e/claude/nvidia-medical-stack/data/splits/fl_splits_linux.json', 'w') as f:
     json.dump(data, f, indent=2)
 
 print('Done: fl_splits_linux.json written')

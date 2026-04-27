@@ -1,6 +1,13 @@
 # ── 醫療影像資料（絕對不上傳）────────────────────────────────────────────────
 data/raw/
 data/processed/
+data/openi/images/
+data/openi/raw/
+data/openi/kaggle_extract/
+data/openi/check_*.py
+data/openi/extract_images.py
+data/openi/fix_image_paths.py
+data/openi/kaggle_download.py
 
 # ── 模型權重與引擎（檔案過大，使用 Git LFS 或另行管理）─────────────────────
 models/checkpoints/
@@ -42,16 +49,26 @@ desktop.ini
 
 # ── MLflow artifacts（大型 artifact 不上傳，metrics 上傳）────────────────────
 experiments/ct-seg/mlruns/*/artifacts/
+experiments/nemo-report/mlruns/*/artifacts/
+projects/chest-xray-image2reports/vit_classifier/mlruns/*/artifacts/
+projects/chest-xray-report/classifier/mlruns/*/artifacts/
 
 # ── 臨時檔案 ─────────────────────────────────────────────────────────────────
 *.log
 *.tmp
 results/transfer/
 $PROJECT/
+logs/
+phase4_dbg.txt
+
+# ── HuggingFace 模型快取（幾 GB，不上傳）────────────────────────────────────
+models/hf_cache/
 
 # ── FL 中間模型（大型二進位，非程式碼）────────────────────────────────────────
 projects/fl-kind/*.pt
 projects/fl-kind/results/transfer/
+projects/fl-kind/fl_cache/
+projects/fl-kind/provision_workspace/
 
 # ── NVFlare 憑證（TLS 私鑰簽章）────────────────────────────────────────────────
 **/__nvfl_sig.json

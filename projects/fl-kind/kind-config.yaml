@@ -1,0 +1,75 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: fl-cluster
+
+# nvidia runtime 已是 Docker 的 default-runtime，
+# 此 patch 讓 kind node 內部的 containerd 也認識 nvidia runtime（供未來 device plugin 擴充用）
+containerdConfigPatches:
+  - |-
+    [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia]
+      privileged_without_host_devices = false
+      runtime_engine = ""
+      runtime_root = ""
+      runtime_type = "io.containerd.runc.v2"
+      [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia.options]
+        BinaryName = "/usr/bin/nvidia-container-runtime"
+
+nodes:
+  - role: control-plane
+
+  - role: worker
+    labels:
+      role: fl-server
+    extraMounts:
+      - hostPath: /mnt/e/claude/fl-kind/provision_workspace/fl_project/prod_00/fl-server.flare-system.svc.cluster.local
+        containerPath: /workspace/server
+      # server 也需要 /data 以初始化 global model（DualModelPersistor）
+      - hostPath: /mnt/e/claude/nvidia-medical-stack
+        containerPath: /data
+        readOnly: true
+
+  - role: worker
+    labels:
+      role: fl-client
+      site: site-1
+    extraMounts:
+      - hostPath: /mnt/e/claude/fl-kind/provision_workspace/fl_project/prod_00/site-1
+        containerPath: /workspace/site-1
+      - hostPath: /mnt/e/claude/nvidia-medical-stack
+        containerPath: /data
+        readOnly: true
+      - hostPath: /mnt/e/claude/fl-kind/fl_cache/site-1
+        containerPath: /fl_cache/site-1
+      # WSL2 CUDA libraries：讓 pod 可透過 hostPath 存取
+      - hostPath: /usr/lib/wsl
+        containerPath: /usr/lib/wsl
+
+  - role: worker
+    labels:
+      role: fl-client
+      site: site-2
+    extraMounts:
+      - hostPath: /mnt/e/claude/fl-kind/provision_workspace/fl_project/prod_00/site-2
+        containerPath: /workspace/site-2
+      - hostPath: /mnt/e/claude/nvidia-medical-stack
+        containerPath: /data
+        readOnly: true
+      - hostPath: /mnt/e/claude/fl-kind/fl_cache/site-2
+        containerPath: /fl_cache/site-2
+      - hostPath: /usr/lib/wsl
+        containerPath: /usr/lib/wsl
+
+  - role: worker
+    labels:
+      role: fl-client
+      site: site-3
+    extraMounts:
+      - hostPath: /mnt/e/claude/fl-kind/provision_workspace/fl_project/prod_00/site-3
+        containerPath: /workspace/site-3
+      - hostPath: /mnt/e/claude/nvidia-medical-stack
+        containerPath: /data
+        readOnly: true
+      - hostPath: /mnt/e/claude/fl-kind/fl_cache/site-3
+        containerPath: /fl_cache/site-3
+      - hostPath: /usr/lib/wsl
+        containerPath: /usr/lib/wsl

@@ -1,0 +1,56 @@
+data:
+  labels_csv:  "/workspace/data/openi/processed/labels.csv"
+  splits_json: "/workspace/data/openi/processed/splits.json"
+  image_size:  224
+  num_workers: 4
+  # labels.csv 的 image_path 欄位是 Windows 路徑，容器內需替換前綴
+  win_prefix:  "E:\\claude\\nvidia-medical-stack"
+  mnt_prefix:  "/workspace"
+
+model:
+  name:         "vit_small"   # ViT-Small：小資料集避免過擬合
+  in_channels:  1             # 灰階 X 光，單通道
+  img_size:     224
+  patch_size:   16            # 14x14 = 196 個 patch
+  hidden_size:  384           # ViT-Small width
+  mlp_dim:      1536
+  num_layers:   12
+  num_heads:    6
+  dropout_rate: 0.1
+  num_classes:  14
+
+training:
+  epochs:       50
+  batch_size:   16
+  lr:           5.0e-5
+  weight_decay: 0.05
+  grad_clip:    1.0
+  amp:          true
+
+  scheduler:
+    name:         "cosine"
+    warmup_ratio: 0.10        # 10% warmup（ViT 比 CNN 更依賴 warmup）
+
+checkpoint:
+  dir: "/workspace/models/checkpoints/chest-xray-vit"
+  save_every_epoch: false     # 只存 best
+
+mlflow:
+  experiment:   "chest-xray-vit"
+  tracking_uri: "http://localhost:5000"
+
+labels:
+  - Atelectasis
+  - Cardiomegaly
+  - Effusion
+  - Infiltration
+  - Mass
+  - Nodule
+  - Pneumonia
+  - Pneumothorax
+  - Consolidation
+  - Edema
+  - Emphysema
+  - Fibrosis
+  - Pleural Thickening
+  - Hernia

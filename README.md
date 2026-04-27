@@ -78,7 +78,7 @@ Strategy B wins: more frequent aggregation reduces client drift on heterogeneous
 ## Repository Structure
 
 ```
-nvidia-medical-ai/
+nvidia-medical-stack/
 ├── projects/
 │   ├── ct-segmentation/
 │   │   ├── training/             # MONAI training (train.py, config_run3.yaml, model.py)

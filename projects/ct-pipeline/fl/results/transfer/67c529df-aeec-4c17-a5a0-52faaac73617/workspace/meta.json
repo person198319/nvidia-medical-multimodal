@@ -1,0 +1,30 @@
+{
+    "name": "ct_seg_strat_b",
+    "resource_spec": {},
+    "deploy_map": {
+        "app": [
+            "server",
+            "site-1",
+            "site-2",
+            "site-3"
+        ]
+    },
+    "min_clients": 3,
+    "byoc": true,
+    "submitter_name": "admin@nvidia.com",
+    "submitter_org": "nvidia",
+    "submitter_role": "project_admin",
+    "job_folder_name": "ct_seg_strat_b",
+    "job_id": "67c529df-aeec-4c17-a5a0-52faaac73617",
+    "submit_time": 1776434067.7547379,
+    "submit_time_iso": "2026-04-17T13:54:27.754738+00:00",
+    "start_time": "",
+    "duration": "N/A",
+    "data_storage_format": 2,
+    "status": "SUBMITTED",
+    "schedule_history": [
+        "2026-04-17 13:54:28: scheduled"
+    ],
+    "schedule_count": 1,
+    "last_schedule_time": 1776434068.3639135
+}

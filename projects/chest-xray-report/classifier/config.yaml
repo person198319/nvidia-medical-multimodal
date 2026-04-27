@@ -1,6 +1,6 @@
 data:
-  labels_csv:  "E:/claude/nvidia-medical-ai/data/openi/processed/labels.csv"
-  splits_json: "E:/claude/nvidia-medical-ai/data/openi/processed/splits.json"
+  labels_csv:  "E:/claude/nvidia-medical-stack/data/openi/processed/labels.csv"
+  splits_json: "E:/claude/nvidia-medical-stack/data/openi/processed/splits.json"
   image_size:  224
   num_workers: 4
 
@@ -23,7 +23,7 @@ training:
     warmup_ratio: 0.05
 
 checkpoint:
-  dir:     "E:/claude/nvidia-medical-ai/models/checkpoints/chest-xray-classifier"
+  dir:     "E:/claude/nvidia-medical-stack/models/checkpoints/chest-xray-classifier"
   save_every_epoch: false   # only save best
 
 mlflow:

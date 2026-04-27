@@ -1,0 +1,20 @@
+{
+  "total": 3955,
+  "llm_eligible": 3418,
+  "label_counts": {
+    "No Finding": 2898,
+    "Cardiomegaly": 379,
+    "Atelectasis": 338,
+    "Effusion": 184,
+    "Nodule": 126,
+    "Emphysema": 96,
+    "Pneumonia": 84,
+    "Edema": 75,
+    "Infiltration": 65,
+    "Pleural Thickening": 60,
+    "Consolidation": 30,
+    "Pneumothorax": 23,
+    "Mass": 17,
+    "Fibrosis": 11
+  }
+}

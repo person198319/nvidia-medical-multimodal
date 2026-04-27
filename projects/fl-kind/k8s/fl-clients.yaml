@@ -1,0 +1,231 @@
+---
+# site-1
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fl-site-1
+  namespace: flare-sites
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fl-site-1
+  template:
+    metadata:
+      labels:
+        app: fl-site-1
+    spec:
+      nodeSelector:
+        site: site-1
+      containers:
+        - name: fl-client
+          image: flare-fl:latest
+          imagePullPolicy: Never
+          command:
+            - /bin/bash
+            - -c
+            - |
+              export PYTHONPATH=/workspace/site-1/custom:$PYTHONPATH
+              export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+              python3 -u -m nvflare.private.fed.app.client.client_train \
+                -m /workspace/site-1 \
+                -s fed_client.json \
+                --set secure_train=true uid=site-1 org=nvidia config_folder=config
+          env:
+            - name: FL_SPLITS_JSON
+              value: /data/data/openi/processed/fl_splits.json
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: site-workspace
+              mountPath: /workspace/site-1
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: fl-cache
+              mountPath: /fl_cache/site-1
+            - name: wsl-libs
+              mountPath: /usr/lib/wsl
+            - name: dxg
+              mountPath: /dev/dxg
+          resources:
+            requests:
+              cpu: "1"
+              memory: "4Gi"
+            limits:
+              cpu: "2"
+              memory: "8Gi"
+      volumes:
+        - name: site-workspace
+          hostPath:
+            path: /workspace/site-1
+            type: Directory
+        - name: data
+          hostPath:
+            path: /data
+            type: Directory
+        - name: fl-cache
+          hostPath:
+            path: /fl_cache/site-1
+            type: Directory
+        - name: wsl-libs
+          hostPath:
+            path: /usr/lib/wsl
+            type: Directory
+        - name: dxg
+          hostPath:
+            path: /dev/dxg
+---
+# site-2
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fl-site-2
+  namespace: flare-sites
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fl-site-2
+  template:
+    metadata:
+      labels:
+        app: fl-site-2
+    spec:
+      nodeSelector:
+        site: site-2
+      containers:
+        - name: fl-client
+          image: flare-fl:latest
+          imagePullPolicy: Never
+          command:
+            - /bin/bash
+            - -c
+            - |
+              export PYTHONPATH=/workspace/site-2/custom:$PYTHONPATH
+              export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+              python3 -u -m nvflare.private.fed.app.client.client_train \
+                -m /workspace/site-2 \
+                -s fed_client.json \
+                --set secure_train=true uid=site-2 org=nvidia config_folder=config
+          env:
+            - name: FL_SPLITS_JSON
+              value: /data/data/openi/processed/fl_splits.json
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: site-workspace
+              mountPath: /workspace/site-2
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: fl-cache
+              mountPath: /fl_cache/site-2
+            - name: wsl-libs
+              mountPath: /usr/lib/wsl
+            - name: dxg
+              mountPath: /dev/dxg
+          resources:
+            requests:
+              cpu: "1"
+              memory: "4Gi"
+            limits:
+              cpu: "2"
+              memory: "8Gi"
+      volumes:
+        - name: site-workspace
+          hostPath:
+            path: /workspace/site-2
+            type: Directory
+        - name: data
+          hostPath:
+            path: /data
+            type: Directory
+        - name: fl-cache
+          hostPath:
+            path: /fl_cache/site-2
+            type: Directory
+        - name: wsl-libs
+          hostPath:
+            path: /usr/lib/wsl
+            type: Directory
+        - name: dxg
+          hostPath:
+            path: /dev/dxg
+---
+# site-3
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fl-site-3
+  namespace: flare-sites
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fl-site-3
+  template:
+    metadata:
+      labels:
+        app: fl-site-3
+    spec:
+      nodeSelector:
+        site: site-3
+      containers:
+        - name: fl-client
+          image: flare-fl:latest
+          imagePullPolicy: Never
+          command:
+            - /bin/bash
+            - -c
+            - |
+              export PYTHONPATH=/workspace/site-3/custom:$PYTHONPATH
+              export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+              python3 -u -m nvflare.private.fed.app.client.client_train \
+                -m /workspace/site-3 \
+                -s fed_client.json \
+                --set secure_train=true uid=site-3 org=nvidia config_folder=config
+          env:
+            - name: FL_SPLITS_JSON
+              value: /data/data/openi/processed/fl_splits.json
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: site-workspace
+              mountPath: /workspace/site-3
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: fl-cache
+              mountPath: /fl_cache/site-3
+            - name: wsl-libs
+              mountPath: /usr/lib/wsl
+            - name: dxg
+              mountPath: /dev/dxg
+          resources:
+            requests:
+              cpu: "1"
+              memory: "4Gi"
+            limits:
+              cpu: "2"
+              memory: "8Gi"
+      volumes:
+        - name: site-workspace
+          hostPath:
+            path: /workspace/site-3
+            type: Directory
+        - name: data
+          hostPath:
+            path: /data
+            type: Directory
+        - name: fl-cache
+          hostPath:
+            path: /fl_cache/site-3
+            type: Directory
+        - name: wsl-libs
+          hostPath:
+            path: /usr/lib/wsl
+            type: Directory
+        - name: dxg
+          hostPath:
+            path: /dev/dxg

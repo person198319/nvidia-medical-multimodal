@@ -1,0 +1,14 @@
+artifact_uri: /workspace/projects/chest-xray-phase7b/vit_classifier/mlruns/311236737769610092/fa9e5e07ae824784a1f8231fbd251980/artifacts
+end_time: 1777216215058
+entry_point_name: ''
+experiment_id: '311236737769610092'
+lifecycle_stage: active
+run_id: fa9e5e07ae824784a1f8231fbd251980
+run_name: nimble-shark-671
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1777205223376
+status: 3
+tags: []
+user_id: root

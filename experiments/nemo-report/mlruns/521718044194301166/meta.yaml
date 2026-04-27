@@ -1,0 +1,7 @@
+artifact_location: file:///E:/claude/nvidia-medical-ai/experiments/nemo-report/mlruns/521718044194301166
+creation_time: 1776545363210
+experiment_id: '521718044194301166'
+last_update_time: 1776545363210
+lifecycle_stage: active
+name: nemo-report-phi35mini
+workspace: default

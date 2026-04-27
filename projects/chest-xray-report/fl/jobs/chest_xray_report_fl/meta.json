@@ -1,0 +1,8 @@
+{
+  "name": "chest_xray_report_fl",
+  "resource_spec": {},
+  "deploy_map": {
+    "app": ["server", "site-1", "site-2", "site-3"]
+  },
+  "min_clients": 3
+}

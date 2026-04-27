@@ -13,7 +13,7 @@ import torch  # noqa: E402 (intentional early import)
 
 import numpy as np
 
-ENGINE_DIR  = Path("E:/claude/nvidia-medical-ai/models/exported/chest-xray-classifier")
+ENGINE_DIR  = Path("E:/claude/nvidia-medical-stack/models/exported/chest-xray-classifier")
 IMAGE_SIZE  = 224
 NUM_CLASSES = 14
 

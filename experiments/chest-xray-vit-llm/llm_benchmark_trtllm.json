@@ -1,0 +1,9 @@
+{
+  "backend": "TRT-LLM_bf16",
+  "n_samples": 20,
+  "avg_lat_ms": 1349.3,
+  "p50_lat_ms": 1204.2,
+  "p95_lat_ms": 3934.2,
+  "avg_out_tok": 39.2,
+  "tok_per_sec": 29.1
+}

@@ -3,7 +3,7 @@
 #        python triton_config.py --precision int8
 #
 # 生成結構：
-#   E:/claude/nvidia-medical-ai/triton_models/chest-xray-classifier/
+#   E:/claude/nvidia-medical-stack/triton_models/chest-xray-classifier/
 #   ├── config.pbtxt
 #   ├── labels.txt
 #   └── 1/
@@ -20,8 +20,8 @@ LABELS_14 = [
     "Pleural Thickening", "Hernia",
 ]
 
-ENGINE_DIR  = Path("E:/claude/nvidia-medical-ai/models/exported/chest-xray-classifier")
-TRITON_ROOT = Path("E:/claude/nvidia-medical-ai/triton_models")
+ENGINE_DIR  = Path("E:/claude/nvidia-medical-stack/models/exported/chest-xray-classifier")
+TRITON_ROOT = Path("E:/claude/nvidia-medical-stack/triton_models")
 MODEL_NAME  = "chest-xray-classifier"
 
 

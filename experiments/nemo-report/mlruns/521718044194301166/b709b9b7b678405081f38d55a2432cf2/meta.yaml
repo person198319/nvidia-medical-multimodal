@@ -1,0 +1,14 @@
+artifact_uri: file:///E:/claude/nvidia-medical-ai/experiments/nemo-report/mlruns/521718044194301166/b709b9b7b678405081f38d55a2432cf2/artifacts
+end_time: 1776545732088
+entry_point_name: ''
+experiment_id: '521718044194301166'
+lifecycle_stage: active
+run_id: b709b9b7b678405081f38d55a2432cf2
+run_name: rumbling-rook-374
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1776545375026
+status: 3
+tags: []
+user_id: wschen

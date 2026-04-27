@@ -1,0 +1,27 @@
+model:
+  name: "microsoft/Phi-3-mini-4k-instruct"
+  precision: "bf16"
+
+lora:
+  dim: 16
+  alpha: 32
+  target_modules: ["o_proj", "qkv_proj", "gate_up_proj", "down_proj"]
+  dropout: 0.05
+
+data:
+  # 容器內路徑（E:\claude\nvidia-medical-stack 掛載至 /workspace/data）
+  train_jsonl: "/workspace/data/data/openi/processed/phase7b/llm_train.jsonl"
+  val_jsonl:   "/workspace/data/data/openi/processed/phase7b/llm_val.jsonl"
+  max_length: 512
+  micro_batch_size: 1
+  global_batch_size: 4
+
+training:
+  max_epochs: 3
+  lr: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+
+checkpoint:
+  dir: "/workspace/data/models/checkpoints/chest-xray-vit-llm"

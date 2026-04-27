@@ -1,0 +1,35 @@
+{
+  "format_version": 2,
+  "executors": [
+    {
+      "tasks": ["train", "validate", "submit_model"],
+      "executor": {
+        "id": "learner_executor",
+        "path": "nvflare.app_common.executors.learner_executor.LearnerExecutor",
+        "args": {
+          "learner_id": "seg_learner"
+        }
+      }
+    }
+  ],
+  "task_result_filters": [],
+  "task_data_filters": [],
+  "components": [
+    {
+      "id": "seg_learner",
+      "path": "seg_learner.SegLearner",
+      "args": {
+        "data_root": "/data",
+        "splits_json": "/data/splits/fl_splits_linux.json",
+        "local_epochs": 5,
+        "train_batch_size": 2,
+        "val_patch_size": [96, 96, 96],
+        "lr": 1e-4,
+        "init_filters": 8,
+        "blocks_down": [1, 2, 2, 4],
+        "blocks_up": [1, 1, 1],
+        "out_channels": 3
+      }
+    }
+  ]
+}

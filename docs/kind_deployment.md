@@ -126,7 +126,7 @@ kind cluster: fl-cluster
 |------------------|-----------|------|
 | `/workspace/server` | `/workspace/server` | NVFlare server startup kit |
 | `/workspace/site-N` | `/workspace/site-N` | NVFlare client-N startup kit |
-| `/mnt/e/claude/nvidia-medical-ai/data` → `/data` | `/data` | Task03_Liver NIfTI（唯讀） |
+| `/mnt/e/claude/nvidia-medical-stack/data` → `/data` | `/data` | Task03_Liver NIfTI（唯讀） |
 | `/fl_cache/site-N` | `/fl_cache/site-N` | PersistentDataset cache（可讀寫） |
 | `/usr/lib/wsl` | `/usr/lib/wsl` | WSL2 GPU 函式庫 |
 | `/dev/dxg` | `/dev/dxg` | DirectX GPU device（WSL2 GPU 直通） |
@@ -170,7 +170,7 @@ nodes:
     extraMounts:
       - hostPath: /workspace/site-1
         containerPath: /workspace/site-1
-      - hostPath: /mnt/e/claude/nvidia-medical-ai/data
+      - hostPath: /mnt/e/claude/nvidia-medical-stack/data
         containerPath: /data
       - hostPath: /fl_cache/site-1
         containerPath: /fl_cache/site-1
@@ -180,7 +180,7 @@ nodes:
     extraMounts:
       - hostPath: /workspace/site-2
         containerPath: /workspace/site-2
-      - hostPath: /mnt/e/claude/nvidia-medical-ai/data
+      - hostPath: /mnt/e/claude/nvidia-medical-stack/data
         containerPath: /data
       - hostPath: /fl_cache/site-2
         containerPath: /fl_cache/site-2
@@ -190,7 +190,7 @@ nodes:
     extraMounts:
       - hostPath: /workspace/site-3
         containerPath: /workspace/site-3
-      - hostPath: /mnt/e/claude/nvidia-medical-ai/data
+      - hostPath: /mnt/e/claude/nvidia-medical-stack/data
         containerPath: /data
       - hostPath: /fl_cache/site-3
         containerPath: /fl_cache/site-3

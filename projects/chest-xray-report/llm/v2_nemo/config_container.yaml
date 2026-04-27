@@ -1,0 +1,31 @@
+model:
+  name: "microsoft/Phi-3-mini-4k-instruct"
+  precision: "bf16-mixed"
+
+lora:
+  dim: 16
+  alpha: 32
+  target_modules: ["o_proj", "qkv_proj", "gate_up_proj", "down_proj"]
+  dropout: 0.05
+
+data:
+  reports_jsonl: "/workspace/data/data/openi/processed/cleaned_reports.jsonl"
+  splits_json:   "/workspace/data/data/openi/processed/splits.json"
+  nemo_dir:      "/workspace/data/data/openi/processed/nemo"
+  max_length: 512
+  micro_batch_size: 1
+  global_batch_size: 4
+
+training:
+  max_epochs: 3
+  lr: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+
+checkpoint:
+  dir: "/workspace/data/models/checkpoints/chest-xray-llm-nemo"
+
+mlflow:
+  experiment: "chest-xray-llm-nemo"
+  tracking_uri: "http://host.docker.internal:5000"

@@ -1,0 +1,1064 @@
+{
+    "msg_travel": {
+        "type": "hist",
+        "pool": {
+            "name": "msg_travel",
+            "description": "Time taken (secs) to get here (receiver)",
+            "marks": [
+                0.0001,
+                0.0005,
+                0.001,
+                0.002,
+                0.004,
+                0.008,
+                0.01,
+                0.02,
+                0.04,
+                0.08,
+                0.1,
+                0.2,
+                0.4,
+                0.8,
+                1.0,
+                2.0
+            ],
+            "unit": "second",
+            "cat_data": {
+                "server#reply:server_parent_listener:get_clients": [
+                    "",
+                    "",
+                    {
+                        "count": 1,
+                        "total": 0.0007309913635253906,
+                        "min": 0.0007309913635253906,
+                        "max": 0.0007309913635253906
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "site-2.67c529df-aeec-4c17-a5a0-52faaac73617#req:sm__STREAM:sm__DATA": [
+                    "",
+                    "",
+                    "",
+                    {
+                        "count": 67,
+                        "total": 0.12541508674621582,
+                        "min": 0.0016064643859863281,
+                        "max": 0.0019974708557128906
+                    },
+                    {
+                        "count": 1248,
+                        "total": 3.29853892326355,
+                        "min": 0.002003908157348633,
+                        "max": 0.0039975643157958984
+                    },
+                    {
+                        "count": 112,
+                        "total": 0.6225016117095947,
+                        "min": 0.004007101058959961,
+                        "max": 0.007895469665527344
+                    },
+                    {
+                        "count": 92,
+                        "total": 0.8446404933929443,
+                        "min": 0.008045434951782227,
+                        "max": 0.009990453720092773
+                    },
+                    {
+                        "count": 488,
+                        "total": 6.74668550491333,
+                        "min": 0.010004043579101562,
+                        "max": 0.01987743377685547
+                    },
+                    {
+                        "count": 57,
+                        "total": 1.394587755203247,
+                        "min": 0.020046472549438477,
+                        "max": 0.03615117073059082
+                    },
+                    {
+                        "count": 4,
+                        "total": 0.18374300003051758,
+                        "min": 0.0437469482421875,
+                        "max": 0.049750566482543945
+                    },
+                    "",
+                    {
+                        "count": 1,
+                        "total": 0.12128472328186035,
+                        "min": 0.12128472328186035,
+                        "max": 0.12128472328186035
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "site-1.67c529df-aeec-4c17-a5a0-52faaac73617#req:sm__STREAM:sm__DATA": [
+                    {
+                        "count": 1,
+                        "total": -0.5154547691345215,
+                        "min": -0.5154547691345215,
+                        "max": -0.5154547691345215
+                    },
+                    "",
+                    "",
+                    {
+                        "count": 65,
+                        "total": 0.12322258949279785,
+                        "min": 0.0016570091247558594,
+                        "max": 0.001999378204345703
+                    },
+                    {
+                        "count": 1212,
+                        "total": 3.210611343383789,
+                        "min": 0.002005338668823242,
+                        "max": 0.003998994827270508
+                    },
+                    {
+                        "count": 132,
+                        "total": 0.7665548324584961,
+                        "min": 0.004018545150756836,
+                        "max": 0.007982969284057617
+                    },
+                    {
+                        "count": 100,
+                        "total": 0.9044198989868164,
+                        "min": 0.008089303970336914,
+                        "max": 0.009998321533203125
+                    },
+                    {
+                        "count": 487,
+                        "total": 6.804877042770386,
+                        "min": 0.010010480880737305,
+                        "max": 0.019939184188842773
+                    },
+                    {
+                        "count": 57,
+                        "total": 1.4849789142608643,
+                        "min": 0.020122528076171875,
+                        "max": 0.039597511291503906
+                    },
+                    {
+                        "count": 12,
+                        "total": 0.5812602043151855,
+                        "min": 0.040680885314941406,
+                        "max": 0.06805944442749023
+                    },
+                    {
+                        "count": 1,
+                        "total": 0.08133459091186523,
+                        "min": 0.08133459091186523,
+                        "max": 0.08133459091186523
+                    },
+                    {
+                        "count": 1,
+                        "total": 0.11002850532531738,
+                        "min": 0.11002850532531738,
+                        "max": 0.11002850532531738
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "site-3.67c529df-aeec-4c17-a5a0-52faaac73617#req:sm__STREAM:sm__DATA": [
+                    {
+                        "count": 1,
+                        "total": -0.6136171817779541,
+                        "min": -0.6136171817779541,
+                        "max": -0.6136171817779541
+                    },
+                    "",
+                    "",
+                    {
+                        "count": 68,
+                        "total": 0.12842607498168945,
+                        "min": 0.0015544891357421875,
+                        "max": 0.0019989013671875
+                    },
+                    {
+                        "count": 1188,
+                        "total": 3.1450021266937256,
+                        "min": 0.0020034313201904297,
+                        "max": 0.0039975643157958984
+                    },
+                    {
+                        "count": 140,
+                        "total": 0.8219566345214844,
+                        "min": 0.004003286361694336,
+                        "max": 0.007997989654541016
+                    },
+                    {
+                        "count": 121,
+                        "total": 1.0960144996643066,
+                        "min": 0.00800776481628418,
+                        "max": 0.009955644607543945
+                    },
+                    {
+                        "count": 460,
+                        "total": 6.3358237743377686,
+                        "min": 0.010004520416259766,
+                        "max": 0.01988363265991211
+                    },
+                    {
+                        "count": 59,
+                        "total": 1.5120151042938232,
+                        "min": 0.02008795738220215,
+                        "max": 0.03969907760620117
+                    },
+                    {
+                        "count": 7,
+                        "total": 0.3354640007019043,
+                        "min": 0.04379987716674805,
+                        "max": 0.06811952590942383
+                    },
+                    {
+                        "count": 1,
+                        "total": 0.09962058067321777,
+                        "min": 0.09962058067321777,
+                        "max": 0.09962058067321777
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "received_msg_counters": {
+        "type": "counter",
+        "pool": {
+            "name": "received_msg_counters",
+            "description": "Result counters of received messages",
+            "counter_names": [
+                "received",
+                "no_reply:none"
+            ],
+            "cat_data": {
+                "reply:server_parent_listener:get_clients": {
+                    "received": 1
+                },
+                "req:sm__STREAM:sm__DATA": {
+                    "received": 6182,
+                    "no_reply:none": 6182
+                }
+            }
+        }
+    },
+    "received_msg_sizes": {
+        "type": "hist",
+        "pool": {
+            "name": "received_msg_sizes",
+            "description": "Sizes of messages received (MBs)",
+            "marks": [
+                0.01,
+                0.1,
+                1,
+                10,
+                50,
+                100,
+                200,
+                500,
+                800,
+                1000
+            ],
+            "unit": "MB",
+            "cat_data": {
+                "reply:server_parent_listener:get_clients": [
+                    {
+                        "count": 1,
+                        "total": 0.0008974075317382812,
+                        "min": 0.0008974075317382812,
+                        "max": 0.0008974075317382812
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "req:sm__STREAM:sm__DATA": [
+                    {
+                        "count": 4082,
+                        "total": 1.1226720809936523,
+                        "min": 2.09808349609375e-05,
+                        "max": 0.0005941390991210938
+                    },
+                    {
+                        "count": 300,
+                        "total": 4.599666595458984,
+                        "min": 0.015332221984863281,
+                        "max": 0.015332221984863281
+                    },
+                    {
+                        "count": 900,
+                        "total": 452.3388862609863,
+                        "min": 0.13870525360107422,
+                        "max": 0.6925163269042969
+                    },
+                    {
+                        "count": 900,
+                        "total": 900.0,
+                        "min": 1.0,
+                        "max": 1.0
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "received_stream_counters": {
+        "type": "counter",
+        "pool": {
+            "name": "received_stream_counters",
+            "description": "Counters of received streams",
+            "counter_names": [
+                "received"
+            ],
+            "cat_data": {
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:aux_communication:__sync_runner__": {
+                    "received": 3
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:aux_communication:__job_heartbeat__": {
+                    "received": 1893
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:server_command:get_task": {
+                    "received": 386
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:download_service__:download_service__download": {
+                    "received": 1200
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:aux_communication:__task_check__": {
+                    "received": 300
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:server_command:submit_update": {
+                    "received": 300
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:return_only:download_service__:download_service__download": {
+                    "received": 1200
+                }
+            }
+        }
+    },
+    "received_stream_sizes": {
+        "type": "hist",
+        "pool": {
+            "name": "received_stream_sizes",
+            "description": "Sizes of streams received (MBs)",
+            "marks": [
+                0.01,
+                0.1,
+                1,
+                10,
+                50,
+                100,
+                200,
+                500,
+                800,
+                1000
+            ],
+            "unit": "MB",
+            "cat_data": {
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:aux_communication:__sync_runner__": [
+                    {
+                        "count": 3,
+                        "total": 0.00107574462890625,
+                        "min": 0.00035858154296875,
+                        "max": 0.00035858154296875
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:aux_communication:__job_heartbeat__": [
+                    {
+                        "count": 1893,
+                        "total": 0.6824054718017578,
+                        "min": 0.0003604888916015625,
+                        "max": 0.0003604888916015625
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:server_command:get_task": [
+                    {
+                        "count": 386,
+                        "total": 0.22919178009033203,
+                        "min": 0.000545501708984375,
+                        "max": 0.0005941390991210938
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:download_service__:download_service__download": [
+                    {
+                        "count": 1200,
+                        "total": 0.08211135864257812,
+                        "min": 5.340576171875e-05,
+                        "max": 7.343292236328125e-05
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:aux_communication:__task_check__": [
+                    {
+                        "count": 300,
+                        "total": 0.12159347534179688,
+                        "min": 0.00040531158447265625,
+                        "max": 0.00040531158447265625
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:server_command:submit_update": [
+                    "",
+                    {
+                        "count": 300,
+                        "total": 4.599666595458984,
+                        "min": 0.015332221984863281,
+                        "max": 0.015332221984863281
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:stream:return_only:download_service__:download_service__download": [
+                    {
+                        "count": 300,
+                        "total": 0.00629425048828125,
+                        "min": 2.09808349609375e-05,
+                        "max": 2.09808349609375e-05
+                    },
+                    "",
+                    "",
+                    {
+                        "count": 900,
+                        "total": 1352.3388862609863,
+                        "min": 1.1387052536010742,
+                        "max": 1.6925163269042969
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "request_processing": {
+        "type": "hist",
+        "pool": {
+            "name": "request_processing",
+            "description": "Time spent (secs) by request processing callbacks (receiver)",
+            "marks": [
+                0.0001,
+                0.0005,
+                0.001,
+                0.002,
+                0.004,
+                0.008,
+                0.01,
+                0.02,
+                0.04,
+                0.08,
+                0.1,
+                0.2,
+                0.4,
+                0.8,
+                1.0,
+                2.0
+            ],
+            "unit": "second",
+            "cat_data": {
+                "req:sm__STREAM:sm__DATA": [
+                    {
+                        "count": 1616,
+                        "total": 0.12622125558846164,
+                        "min": 1.1019001249223948e-05,
+                        "max": 9.998399764299393e-05
+                    },
+                    {
+                        "count": 4500,
+                        "total": 0.7199817065265961,
+                        "min": 0.0001000199990812689,
+                        "max": 0.0004939490027027205
+                    },
+                    {
+                        "count": 45,
+                        "total": 0.028564264008309692,
+                        "min": 0.0005011370085412636,
+                        "max": 0.0009529219969408587
+                    },
+                    {
+                        "count": 12,
+                        "total": 0.01563387799251359,
+                        "min": 0.0010443549981573597,
+                        "max": 0.001652559993090108
+                    },
+                    {
+                        "count": 7,
+                        "total": 0.020769341019331478,
+                        "min": 0.002310472002136521,
+                        "max": 0.003747114009456709
+                    },
+                    {
+                        "count": 2,
+                        "total": 0.010317846987163648,
+                        "min": 0.004261738999048248,
+                        "max": 0.0060561079881154
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "request_response": {
+        "type": "hist",
+        "pool": {
+            "name": "request_response",
+            "description": "Request/response time in secs (sender)",
+            "marks": [
+                0.0001,
+                0.0005,
+                0.001,
+                0.002,
+                0.004,
+                0.008,
+                0.01,
+                0.02,
+                0.04,
+                0.08,
+                0.1,
+                0.2,
+                0.4,
+                0.8,
+                1.0,
+                2.0
+            ],
+            "unit": "second",
+            "cat_data": {
+                "reply:server_parent_listener:get_clients": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    {
+                        "count": 1,
+                        "total": 0.022121191024780273,
+                        "min": 0.022121191024780273,
+                        "max": 0.022121191024780273
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "sent_msg_counters": {
+        "type": "counter",
+        "pool": {
+            "name": "sent_msg_counters",
+            "description": "Result counters of sent messages",
+            "counter_names": [
+                "sent",
+                "ok"
+            ],
+            "cat_data": {
+                "req:server_parent_listener:get_clients": {
+                    "sent": 1
+                },
+                "reply:server_parent_listener:get_clients": {
+                    "ok": 1
+                },
+                "req:server_parent_listener:heartbeat": {
+                    "sent": 2193
+                },
+                "req:sm__STREAM:sm__DATA": {
+                    "sent": 4292
+                },
+                "req:server_parent_listener:update_run_status": {
+                    "sent": 1
+                }
+            }
+        }
+    },
+    "sent_msg_sizes": {
+        "type": "hist",
+        "pool": {
+            "name": "sent_msg_sizes",
+            "description": "Sizes of messages sent (MBs)",
+            "marks": [
+                0.01,
+                0.1,
+                1,
+                10,
+                50,
+                100,
+                200,
+                500,
+                800,
+                1000
+            ],
+            "unit": "MB",
+            "cat_data": {
+                "req:server_parent_listener:get_clients": [
+                    {
+                        "count": 1,
+                        "total": 1.9073486328125e-06,
+                        "min": 1.9073486328125e-06,
+                        "max": 1.9073486328125e-06
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "req:server_parent_listener:heartbeat": [
+                    {
+                        "count": 2193,
+                        "total": 0.0041828155517578125,
+                        "min": 1.9073486328125e-06,
+                        "max": 1.9073486328125e-06
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "req:sm__STREAM:sm__DATA": [
+                    {
+                        "count": 2192,
+                        "total": 0.25580596923828125,
+                        "min": 1.049041748046875e-05,
+                        "max": 0.0004730224609375
+                    },
+                    {
+                        "count": 300,
+                        "total": 4.567909240722656,
+                        "min": 0.015226364135742188,
+                        "max": 0.015226364135742188
+                    },
+                    {
+                        "count": 900,
+                        "total": 452.3388862609863,
+                        "min": 0.13870525360107422,
+                        "max": 0.6925163269042969
+                    },
+                    {
+                        "count": 900,
+                        "total": 900.0,
+                        "min": 1.0,
+                        "max": 1.0
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "req:server_parent_listener:update_run_status": [
+                    {
+                        "count": 1,
+                        "total": 1.9073486328125e-06,
+                        "min": 1.9073486328125e-06,
+                        "max": 1.9073486328125e-06
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "sent_stream_counters": {
+        "type": "counter",
+        "pool": {
+            "name": "sent_stream_counters",
+            "description": "Counters of sent streams",
+            "counter_names": [
+                "sent"
+            ],
+            "cat_data": {
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:aux_communication:__sync_runner__": {
+                    "sent": 3
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:server_command:get_task": {
+                    "sent": 386
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:download_service__:download_service__download": {
+                    "sent": 1200
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:aux_communication:__task_check__": {
+                    "sent": 300
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:download_service__:download_service__download": {
+                    "sent": 1200
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:server_command:submit_update": {
+                    "sent": 300
+                },
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:aux_communication:__end_run__": {
+                    "sent": 3
+                }
+            }
+        }
+    },
+    "sent_stream_sizes": {
+        "type": "hist",
+        "pool": {
+            "name": "sent_stream_sizes",
+            "description": "Sizes of streams sent (MBs)",
+            "marks": [
+                0.01,
+                0.1,
+                1,
+                10,
+                50,
+                100,
+                200,
+                500,
+                800,
+                1000
+            ],
+            "unit": "MB",
+            "cat_data": {
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:aux_communication:__sync_runner__": [
+                    {
+                        "count": 3,
+                        "total": 0.0012159347534179688,
+                        "min": 0.00040531158447265625,
+                        "max": 0.00040531158447265625
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:server_command:get_task": [
+                    {
+                        "count": 86,
+                        "total": 0.040679931640625,
+                        "min": 0.0004730224609375,
+                        "max": 0.0004730224609375
+                    },
+                    {
+                        "count": 300,
+                        "total": 4.567909240722656,
+                        "min": 0.015226364135742188,
+                        "max": 0.015226364135742188
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:download_service__:download_service__download": [
+                    {
+                        "count": 300,
+                        "total": 0.00629425048828125,
+                        "min": 2.09808349609375e-05,
+                        "max": 2.09808349609375e-05
+                    },
+                    "",
+                    "",
+                    {
+                        "count": 900,
+                        "total": 1352.3388862609863,
+                        "min": 1.1387052536010742,
+                        "max": 1.6925163269042969
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:aux_communication:__task_check__": [
+                    {
+                        "count": 300,
+                        "total": 0.12159347534179688,
+                        "min": 0.00040531158447265625,
+                        "max": 0.00040531158447265625
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:download_service__:download_service__download": [
+                    {
+                        "count": 1200,
+                        "total": 0.08211135864257812,
+                        "min": 5.340576171875e-05,
+                        "max": 7.343292236328125e-05
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:return_only:server_command:submit_update": [
+                    {
+                        "count": 300,
+                        "total": 0.003147125244140625,
+                        "min": 1.049041748046875e-05,
+                        "max": 1.049041748046875e-05
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "server.67c529df-aeec-4c17-a5a0-52faaac73617:blob:aux_communication:__end_run__": [
+                    {
+                        "count": 3,
+                        "total": 0.0007638931274414062,
+                        "min": 0.00025463104248046875,
+                        "max": 0.00025463104248046875
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    },
+    "sfm_send_frame": {
+        "type": "hist",
+        "pool": {
+            "name": "sfm_send_frame",
+            "description": "SFM send_frame time in secs",
+            "marks": [
+                0.0001,
+                0.0005,
+                0.001,
+                0.002,
+                0.004,
+                0.008,
+                0.01,
+                0.02,
+                0.04,
+                0.08,
+                0.1,
+                0.2,
+                0.4,
+                0.8,
+                1.0,
+                2.0
+            ],
+            "unit": "second",
+            "cat_data": {
+                "TcpDriver": [
+                    {
+                        "count": 28,
+                        "total": 0.0024426529998891056,
+                        "min": 6.1022001318633556e-05,
+                        "max": 9.984400821849704e-05
+                    },
+                    {
+                        "count": 4984,
+                        "total": 1.0485059966449626,
+                        "min": 0.00010080600623041391,
+                        "max": 0.0004994740011170506
+                    },
+                    {
+                        "count": 1158,
+                        "total": 0.8186646390968235,
+                        "min": 0.000500075999298133,
+                        "max": 0.0009998829918913543
+                    },
+                    {
+                        "count": 267,
+                        "total": 0.34642804885515943,
+                        "min": 0.0010010930127464235,
+                        "max": 0.0019996990013169125
+                    },
+                    {
+                        "count": 41,
+                        "total": 0.10569013899657875,
+                        "min": 0.002034735996858217,
+                        "max": 0.0039170160016510636
+                    },
+                    {
+                        "count": 8,
+                        "total": 0.04724456003168598,
+                        "min": 0.004324805995565839,
+                        "max": 0.007252506009535864
+                    },
+                    {
+                        "count": 1,
+                        "total": 0.009881673991912976,
+                        "min": 0.009881673991912976,
+                        "max": 0.009881673991912976
+                    },
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    }
+}

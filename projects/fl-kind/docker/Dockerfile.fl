@@ -1,0 +1,34 @@
+# Dockerfile.fl
+# NVFlare FL client/server image
+# Base: pytorch/pytorch 2.6.0 + CUDA 12.6（含 Python 3.11，免自行安裝）
+# 額外安裝：MONAI 1.5.2、NVFlare 2.7.2
+#
+# Build（從 E:\claude\fl-kind 目錄執行）：
+#   docker build -t flare-fl:latest -f docker/Dockerfile.fl .
+
+FROM pytorch/pytorch:2.6.0-cuda12.6-cudnn9-runtime
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+
+# MONAI + NVFlare + PEFT（pytorch image 已含所有系統相依，不需 apt）
+# transformers 固定 4.46.x：Phi-3-mini custom RoPE 與 transformers 5.x 不相容
+RUN pip install --no-cache-dir \
+    monai==1.5.2 \
+    nvflare==2.7.2 \
+    nibabel \
+    "transformers==4.46.3" \
+    "peft==0.14.0" \
+    accelerate \
+    scikit-learn \
+    safetensors \
+    pandas \
+    Pillow
+
+# 確認環境
+RUN python -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.version.cuda)"
+RUN python -c "import monai; print('monai:', monai.__version__)"
+RUN python -c "import nvflare; print('nvflare:', nvflare.__version__)"
+RUN python -c "import peft; import transformers; print('peft:', peft.__version__, '| transformers:', transformers.__version__)"
+
+WORKDIR /workspace

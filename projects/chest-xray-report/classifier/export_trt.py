@@ -22,8 +22,8 @@ logger = logging.getLogger(__name__)
 
 CLASSIFIER_DIR = Path(__file__).parent
 CONFIG_FILE    = CLASSIFIER_DIR / "config.yaml"
-CKPT_PATH      = Path("E:/claude/nvidia-medical-ai/models/checkpoints/chest-xray-classifier/best.pt")
-EXPORT_DIR     = Path("E:/claude/nvidia-medical-ai/models/exported/chest-xray-classifier")
+CKPT_PATH      = Path("E:/claude/nvidia-medical-stack/models/checkpoints/chest-xray-classifier/best.pt")
+EXPORT_DIR     = Path("E:/claude/nvidia-medical-stack/models/exported/chest-xray-classifier")
 ONNX_PATH      = EXPORT_DIR / "densenet121.onnx"
 
 

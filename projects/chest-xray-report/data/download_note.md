@@ -16,8 +16,8 @@ Indiana University Chest X-Ray Collection (OpenI)
 
 ```bash
 # 1. Create raw dir
-mkdir -p E:/claude/nvidia-medical-ai/data/openi/raw
-mkdir -p E:/claude/nvidia-medical-ai/data/openi/images
+mkdir -p E:/claude/nvidia-medical-stack/data/openi/raw
+mkdir -p E:/claude/nvidia-medical-stack/data/openi/images
 
 # 2. Download XML (reports + labels)
 #    From: https://openi.nlm.nih.gov/imgs/collections/NLMCXR_xml.tgz

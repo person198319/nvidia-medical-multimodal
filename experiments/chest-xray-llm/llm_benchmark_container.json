@@ -1,0 +1,20 @@
+[
+  {
+    "backend": "HF_baseline",
+    "n_samples": 20,
+    "avg_lat_ms": 10623.5,
+    "p50_lat_ms": 10260.4,
+    "p95_lat_ms": 16618.9,
+    "avg_out_tok": 91.2,
+    "tok_per_sec": 8.6
+  },
+  {
+    "backend": "TRT-LLM",
+    "n_samples": 20,
+    "avg_lat_ms": 2361.1,
+    "p50_lat_ms": 2286.4,
+    "p95_lat_ms": 4264.3,
+    "avg_out_tok": 87.0,
+    "tok_per_sec": 36.8
+  }
+]
