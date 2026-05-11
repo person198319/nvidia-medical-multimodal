@@ -2,7 +2,7 @@
 # Usage: .\run_triton.ps1
 
 $DATA_ROOT   = "E:/claude/nvidia-medical-stack"
-$TRITON_REPO = "E:/claude/nvidia-medical-stack/projects/chest-xray-phase7b/triton/triton_models"
+$TRITON_REPO = "E:/claude/nvidia-medical-stack/projects/chest-xray-image2reports/triton/triton_models"
 
 Write-Host "Starting Triton Inference Server..."
 Write-Host "Model repo: $TRITON_REPO"

@@ -1,0 +1,43 @@
+{
+  "holoscan": [
+    {
+      "avg_ms": 2.46,
+      "p50_ms": 2.35,
+      "p95_ms": 3.3,
+      "fps": 407.2,
+      "n_measured": 100,
+      "precision": "fp16",
+      "pipeline_fps": 56.7,
+      "total_elapsed_s": 1.603
+    },
+    {
+      "avg_ms": 3.56,
+      "p50_ms": 2.56,
+      "p95_ms": 8.66,
+      "fps": 281.1,
+      "n_measured": 100,
+      "precision": "int8",
+      "pipeline_fps": 58.6,
+      "total_elapsed_s": 1.552
+    }
+  ],
+  "triton": [
+    {
+      "model": "vit_fp16",
+      "n_runs": 100,
+      "avg_lat_ms": 5.44,
+      "p50_lat_ms": 5.08,
+      "p95_lat_ms": 10.46,
+      "fps": 183.9
+    },
+    {
+      "model": "vit_int8",
+      "n_runs": 100,
+      "avg_lat_ms": 5.0,
+      "p50_lat_ms": 4.47,
+      "p95_lat_ms": 9.95,
+      "fps": 200.0
+    }
+  ],
+  "note": "TRT_FPS = TRTInferenceOp only; Pipeline_FPS = end-to-end"
+}

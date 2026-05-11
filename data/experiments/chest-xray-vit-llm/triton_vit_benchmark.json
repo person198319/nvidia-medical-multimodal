@@ -1,0 +1,18 @@
+[
+  {
+    "model": "vit_fp16",
+    "n_runs": 100,
+    "avg_lat_ms": 5.44,
+    "p50_lat_ms": 5.08,
+    "p95_lat_ms": 10.46,
+    "fps": 183.9
+  },
+  {
+    "model": "vit_int8",
+    "n_runs": 100,
+    "avg_lat_ms": 5.0,
+    "p50_lat_ms": 4.47,
+    "p95_lat_ms": 9.95,
+    "fps": 200.0
+  }
+]

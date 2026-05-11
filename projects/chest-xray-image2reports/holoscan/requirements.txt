@@ -1,0 +1,8 @@
+# Holoscan SDK（WSL2 pip 安裝，需 Ubuntu 22.04 + CUDA 12.x）
+holoscan>=2.9.0
+
+# 既有環境已有（conda monai）
+torch>=2.0.0
+numpy
+matplotlib
+Pillow
