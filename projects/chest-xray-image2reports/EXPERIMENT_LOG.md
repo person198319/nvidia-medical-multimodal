@@ -554,6 +554,69 @@ pip install tritonclient[http] -q && python3 bench_vit_triton.py
 
 ---
 
+## Step 7：Holoscan 串流推論 Pipeline
+
+### 目標
+以 Holoscan SDK 4.2.0 實作 GXF operator DAG，對比 Triton HTTP 架構，展示同一 TRT engine 在兩種服務模式下的效能差異。
+
+### Pipeline 架構
+
+```
+ImageSourceOp ──image──▶ PreprocessorOp ──tensor──▶ TRTInferenceOp ──result──▶ ReporterOp
+（CountCondition N）      numpy→CUDA float32          execute_v2()               latency 統計
+                          (1,1,224,224)                logits(1,14)
+                                                        heatmap(1,14,14)
+```
+
+GreedyScheduler 使第 N 幀推論與第 N+1 幀前處理同時執行（時序上的流水線平行）。
+
+### Benchmark 結果（RTX 3060，batch=1，n=100+10 warmup）
+
+| Backend | avg_ms | p95_ms | TRT_FPS | 說明 |
+|---------|--------|--------|---------|------|
+| Holoscan FP16 | 2.46 | 3.30 | **407** | TRTInferenceOp 純推論 |
+| Holoscan INT8 | 2.96 | 7.54 | **337** | TRTInferenceOp 純推論 |
+| Triton FP16 | 5.44 | 10.46 | **184** | HTTP 含序列化 overhead |
+| Triton INT8 | 5.00 | 9.95 | **200** | HTTP 含序列化 overhead |
+
+Holoscan 約快 2×，差距來自 GXF 記憶體內傳遞 vs HTTP 序列化，底層同一顆 TRT engine。
+
+### 架構決策說明
+
+| 場景 | 選擇 | 理由 |
+|------|------|------|
+| 眼底篩檢連拍 30fps | Holoscan | GXF pipeline 重疊，IGX Orin 邊緣部署 |
+| PACS 多工作站並發 | Triton | Dynamic batching，multi-tenant HTTP/gRPC |
+
+### 雷點 13：TRT engine 版本不符（WSL2 TRT 10.14 vs 之前建的 10.7）
+
+**問題**：既有 engine 用 TRT 10.7 建立，WSL2 系統 TRT 10.14.1.48 無法載入：
+```
+IRuntime::deserializeCudaEngine: Version tag does not match
+```
+
+**解法**：`rebuild_engines.py` — 從既有 `vit_small.onnx` 重建，跳過重新匯出 ONNX：
+```bash
+python3 rebuild_engines.py --onnx /workspace/models/exported/chest-xray-vit/vit_small.onnx
+```
+
+### 雷點 14：`libcudart.so.12 not found`
+
+**問題**：WSL2 pip 安裝的 Holoscan 找不到 CUDA runtime library。
+
+**解法**：
+```bash
+export LD_LIBRARY_PATH=/home/wschen/.local/lib/python3.10/site-packages/nvidia/cuda_runtime/lib
+```
+
+### 雷點 15：Holoscan stack size warning → `ulimit -s 32768`
+
+**問題**：GXF C++ scheduler 預設 stack size 不足，啟動時出現警告並可能崩潰。
+
+**解法**：執行前 `ulimit -s 32768`（或加入 `run.sh`）。
+
+---
+
 ## 雷點總整理
 
 | # | 階段 | 問題 | 根本原因 | 解法 |
@@ -570,6 +633,9 @@ pip install tritonclient[http] -q && python3 bench_vit_triton.py
 | 10 | Step 6 | Triton 無法載入 TRT engine | engine serialization version 240 vs 239 | 在 Triton container 用 `trtexec` 重建 |
 | 11 | Step 6 | `ImportError: InferInput` | 應從 `tritonclient.http` 導入，非 `utils` | 修正 import 路徑 |
 | 12 | Step 6 | `No module named 'tritonclient'` | tritonserver image 未預裝 client | `pip install tritonclient[http]` |
+| 13 | Step 7 | TRT engine version mismatch | WSL2 TRT 10.14 vs 舊 engine TRT 10.7 | `rebuild_engines.py` 從 ONNX 重建 |
+| 14 | Step 7 | `libcudart.so.12 not found` | pip Holoscan 找不到 CUDA runtime | export `LD_LIBRARY_PATH` |
+| 15 | Step 7 | GXF stack size warning | 預設 stack 不足 | `ulimit -s 32768` |
 
 ---
 
@@ -600,15 +666,25 @@ pip install tritonclient[http] -q && python3 bench_vit_triton.py
 | D：Triton FP16 + TRT-LLM | 1,363 | **3.78x** |
 | E：Triton INT8 + TRT-LLM | 1,362 | **3.78x** |
 
+### Holoscan vs Triton 推論架構比較（Step 7）
+
+| Backend | avg_ms | p95_ms | TRT_FPS | 架構 |
+|---------|--------|--------|---------|------|
+| Holoscan FP16 | 2.46 | 3.30 | **407** | GXF in-memory |
+| Holoscan INT8 | 2.96 | 7.54 | **337** | GXF in-memory |
+| Triton FP16 | 5.44 | 10.46 | **184** | HTTP req/resp |
+| Triton INT8 | 5.00 | 9.95 | **200** | HTTP req/resp |
+
 ### 展示的 NVIDIA 工具鏈
 
 | 工具 | 用途 | 版本 |
 |------|------|------|
 | MONAI | ViT 醫療影像訓練 | 1.5.2 |
-| TensorRT | ViT FP16/INT8 加速 | 10.15.1.29（訓練）/ 10.8.0（Triton）|
+| TensorRT | ViT FP16/INT8 加速 | 10.14.1.48（WSL2）|
 | NeMo container | Phi-3 LoRA 訓練環境 | nvcr.io/nvidia/nemo:25.02 |
 | TRT-LLM | Phi-3 LLM 推論加速 | 0.17.0 |
 | Triton Inference Server | ViT HTTP 推論服務 | 2.54.0（tritonserver:25.01-py3）|
+| **Holoscan SDK** | **ViT 串流推論 pipeline** | **4.2.0（WSL2 pip）**|
 
 ---
 

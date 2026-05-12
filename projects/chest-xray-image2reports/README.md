@@ -5,7 +5,7 @@ two-stage pipeline: **MONAI ViT-Small** for image understanding and
 **Phi-3-mini LoRA** for free-text report generation.
 
 Demonstrates the full NVIDIA toolchain end-to-end:
-**MONAI → TensorRT → NeMo (PEFT) → TRT-LLM → Triton Inference Server**
+**MONAI → TensorRT → NeMo (PEFT) → TRT-LLM → Triton Inference Server → Holoscan**
 
 > Hardware: NVIDIA GeForce RTX 3060 12 GB · Dataset: OpenI (~3,955 chest X-rays)
 
@@ -44,6 +44,9 @@ Chest X-ray (224×224)
    Radiology Report (free text)
 
 Both models served independently via Triton Inference Server (HTTP/gRPC)
+
+Alternative deployment: Holoscan SDK streaming pipeline (Step 7)
+— same TRT engine, GXF operator DAG, ~2× faster than Triton HTTP (in-memory bus)
 ```
 
 ---
@@ -64,6 +67,18 @@ Both models served independently via Triton Inference Server (HTTP/gRPC)
 |---------|------------:|------:|--------:|
 | HuggingFace baseline | 5,123 ms | 8.3 | 1.00× |
 | TRT-LLM bf16 | 1,349 ms | 29.1 | **3.80×** |
+
+### Holoscan vs Triton — ViT-Small streaming inference (Step 7, batch=1, n=100)
+
+| Backend | avg_ms | p95_ms | TRT_FPS | Architecture |
+|---------|--------|--------|---------|-------------|
+| Holoscan FP16 | 2.46 | 3.30 | **407** | GXF in-memory pipeline |
+| Holoscan INT8 | 2.96 | 7.54 | **337** | GXF in-memory pipeline |
+| Triton FP16 | 5.44 | 10.46 | **184** | HTTP request/response |
+| Triton INT8 | 5.00 | 9.95 | **200** | HTTP request/response |
+
+> Holoscan ~2× faster: same TRT engine, gap is HTTP serialization overhead not GPU compute.
+> Triton wins for concurrent multi-client (dynamic batching); Holoscan wins for single-stream edge AI.
 
 ### End-to-end pipeline (5 combinations)
 
@@ -114,6 +129,13 @@ chest-xray-image2reports/
 │   ├── run_triton.ps1       # Start tritonserver:25.01-py3
 │   ├── bench_vit_triton.py  # Triton HTTP latency benchmark
 │   └── benchmark_pipeline.py # 5-combo end-to-end comparison
+│
+├── holoscan/                # Holoscan SDK streaming inference pipeline (Step 7)
+│   ├── pipeline.py          # ChestXrayHoloscanApp — GXF operator DAG
+│   ├── benchmark.py         # Holoscan vs Triton comparison
+│   ├── operators/           # ImageSourceOp, PreprocessorOp, TRTInferenceOp, ReporterOp
+│   ├── rebuild_engines.py   # Rebuild TRT engines for current TRT version
+│   └── run.sh               # WSL2 launcher (LD_LIBRARY_PATH + ulimit)
 │
 ├── demo/                    # Sample inputs and generated outputs
 │   ├── sample_cxr1000.png   # OpenI chest X-ray (public domain)
@@ -168,6 +190,23 @@ python llm/build_trtllm.py
 .\triton\run_triton.ps1
 python triton/bench_vit_triton.py
 python triton/benchmark_pipeline.py
+```
+
+### Step 7 — Holoscan Streaming Pipeline (WSL2)
+
+```bash
+# WSL2 — same TRT engines, GXF operator DAG
+ulimit -s 32768
+export LD_LIBRARY_PATH=/home/$USER/.local/lib/python3.10/site-packages/nvidia/cuda_runtime/lib
+export WORKSPACE_ROOT=/mnt/e/claude/nvidia-medical-stack
+cd projects/chest-xray-image2reports/holoscan
+
+# FP16 / INT8 streaming benchmark
+bash run.sh pipeline.py --precision fp16 --n-images 100
+bash run.sh pipeline.py --precision int8 --n-images 100
+
+# Holoscan vs Triton comparison chart
+bash run.sh benchmark.py --n-images 100
 ```
 
 ---

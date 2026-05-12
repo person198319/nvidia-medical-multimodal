@@ -15,8 +15,11 @@ from CT image segmentation to production inference serving and federated learnin
 | 2a | Inference Optimization | TensorRT 10.7 FP32/FP16/INT8 · ONNX | ✅ |
 | 2b | Inference Serving | Triton Inference Server 25.01 · Docker | ✅ |
 | 2c | Federated Learning Simulation | NVFLARE 2.7.2 · Kubernetes (kind) | ✅ |
+| 3 | Chest X-ray Multi-label Classification | MONAI ViT-Small · TensorRT FP16/INT8 | ✅ |
+| 4 | Radiology Report Generation | Phi-3-mini · LoRA (HF PEFT) · TRT-LLM | ✅ |
+| 5 | Inference Serving + Streaming | Triton · Holoscan SDK 4.2.0 | ✅ |
 
-**Hardware**: NVIDIA GeForce RTX 3060 12 GB (SM 8.6, Ampere) · CUDA 12.6 · TensorRT 10.7.0
+**Hardware**: NVIDIA GeForce RTX 3060 12 GB (SM 8.6, Ampere) · CUDA 12.6 · TensorRT 10.14.1
 
 ---
 
@@ -58,6 +61,49 @@ Dataset: [MSD Task03 Liver](http://medicaldecathlon.com/) · Model: SegResNet in
 | TRT INT8 | 187 ms | 13.0× |
 
 *CPU baseline: PyTorch FP32 CPU = 2428 ms. Network overhead dominates gRPC for 12.8 MB tensors.*
+
+### Phase 3–5 — Chest X-ray Image-to-Report Pipeline
+
+Dataset: [OpenI](https://openi.nlm.nih.gov/) · 3,955 frontal chest X-rays · 14-class multi-label
+
+#### ViT-Small Inference (Phase 3, batch=1, RTX 3060)
+
+| Backend | avg_ms | FPS | Speedup |
+|---------|--------|-----|---------|
+| PyTorch baseline | 26.46 | 37.8 | 1.00× |
+| TensorRT FP16 | 2.73 | 366 | **9.34×** |
+| TensorRT INT8 | 2.44 | 410 | **9.81×** |
+
+#### Holoscan vs Triton — Same TRT Engine, Different Architecture (Phase 5)
+
+*Measured on RTX 3060, batch=1, n=100+10 warmup, Holoscan SDK 4.2.0*
+
+| Backend | avg_ms | p95_ms | TRT_FPS | Note |
+|---------|--------|--------|---------|------|
+| Holoscan FP16 | 2.46 | 3.30 | **407** | GXF in-memory pipeline |
+| Holoscan INT8 | 2.96 | 7.54 | **337** | GXF in-memory pipeline |
+| Triton FP16 | 5.44 | 10.46 | **184** | HTTP request/response |
+| Triton INT8 | 5.00 | 9.95 | **200** | HTTP request/response |
+
+> Holoscan ~2× faster due to GXF in-memory operator bus vs HTTP serialization overhead.
+> Both use the identical TRT engine — the gap is architectural, not computational.
+> See [holoscan/README.md](projects/chest-xray-image2reports/holoscan/README.md).
+
+#### Phi-3-mini Report Generation (Phase 4, n=20 test prompts)
+
+| Backend | avg_ms | tok/s | Speedup |
+|---------|--------|-------|---------|
+| HuggingFace baseline | 5,123 | 8.3 | 1.00× |
+| TRT-LLM bf16 | 1,349 | 29.1 | **3.80×** |
+
+#### End-to-end Pipeline — Best Combo (Phase 5)
+
+| Combo | ViT | LLM | Total | Speedup |
+|-------|-----|-----|-------|---------|
+| Baseline | PyTorch 26 ms | HF 5,123 ms | 5,150 ms | 1.00× |
+| **Optimized** | **Triton INT8 13 ms** | **TRT-LLM 1,349 ms** | **1,362 ms** | **3.78×** |
+
+---
 
 ### Phase 2c — Federated Learning (NVFLARE + kind)
 
@@ -111,9 +157,11 @@ nvidia-medical-stack/
 
 | Tool | Purpose |
 |------|---------|
-| **MONAI** | Medical imaging training framework — SegResNet, transforms, DiceCELoss |
-| **TensorRT 10.7** | FP16/INT8 engine optimization, Ampere Tensor Core acceleration |
+| **MONAI** | Medical imaging training — SegResNet (CT seg), ViT-Small (chest X-ray) |
+| **TensorRT 10** | FP16/INT8 engine optimization, Ampere Tensor Core acceleration |
 | **Triton Inference Server** | Multi-backend serving (PyTorch / ONNX / TRT) via gRPC/HTTP |
+| **Holoscan SDK 4.2.0** | Streaming inference pipeline — GXF operator DAG, edge AI (IGX Orin) |
+| **TRT-LLM 0.17** | LLM inference acceleration — Phi-3-mini bf16, 3.80× vs HuggingFace |
 | **NVFLARE 2.7.2** | Federated learning — FedAvg (ScatterAndGather), 3-site simulation |
 | **CUDA 12.6** | GPU compute foundation |
 
