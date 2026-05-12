@@ -21,6 +21,20 @@ CountCondition(N)             [0,1] float32               logits (1,14)
 | 多客戶端 | 單串流設計 | 動態 batching，高並發 |
 | 適用情境 | 眼底鏡連拍、手術室即時 AI | PACS 多工作站並發 |
 
+## Benchmark 結果（RTX 3060, batch=1, n=100+10 warmup）
+
+| Backend | avg_ms | p95_ms | TRT_FPS | Pipeline_FPS |
+|---------|--------|--------|---------|-------------|
+| Holoscan FP16 | 2.46 | 3.30 | **407** | 57 |
+| Holoscan INT8 | 2.96 | 7.54 | **337** | 63 |
+| Triton FP16 | 5.44 | 10.46 | **184** | — |
+| Triton INT8 | 5.00 | 9.95 | **200** | — |
+
+- **TRT_FPS**：TRTInferenceOp 純推論 FPS（不含 source/preproc overhead）
+- **Pipeline_FPS**：端對端吞吐量（含 source + preproc）
+- Holoscan 約快 **2×**，差距來自 GXF 記憶體內傳遞 vs HTTP 序列化，底層同一顆 TRT engine
+- 環境：Holoscan SDK 4.2.0、TensorRT 10.14.1.48、WSL2 Ubuntu 22.04
+
 ## 模型規格
 
 | 項目 | 規格 |
